@@ -7,15 +7,15 @@
 
 ### Landing
 
-- [ ] **LAND-01**: Nav sticky con logo, links (Cómo funciona, Especialidades, Resultados) y CTAs (Aplica como experto / Contratar ahora), estilo dirección A · Cobalto
-- [ ] **LAND-02**: Hero con kicker, H1, subcopy, 2 CTAs y aside de 3 garantías (solo pagas si contratas / prueba 2 semanas / rematch sin costo)
-- [ ] **LAND-03**: Banda de stats (500+ especialistas, 48h match, 95% tasa contratación, 60% ahorro) editable desde Payload
+- [x] **LAND-01**: Nav sticky con logo, links (Cómo funciona, Especialidades, Resultados) y CTAs (Aplica como experto / Contratar ahora), estilo dirección A · Cobalto
+- [x] **LAND-02**: Hero con kicker, H1, subcopy, 2 CTAs y aside de 3 garantías (solo pagas si contratas / prueba 2 semanas / rematch sin costo)
+- [x] **LAND-03**: Banda de stats (500+ especialistas, 48h match, 95% tasa contratación, 60% ahorro) editable desde Payload
 - [ ] **LAND-04**: Sección Especialidades — 8 roles (SEO, Paid Media, Desarrollo Web, Automatización e IA, Contenido, Analytics, Growth Marketing, E-commerce) + tags de skills, gestionados como contenido de Payload (no hardcodeados)
 - [ ] **LAND-05**: Sección Proceso — 4 pasos (Hoy / 48h / Esta semana / Este mes)
 - [ ] **LAND-06**: Sección Testimonios (3 casos con resultado destacado, nombre, rol, empresa)
 - [ ] **LAND-07**: Tabla comparativa (Contrataunmarketer vs. freelancer sin filtro vs. agencia tradicional vs. contratación interna)
-- [ ] **LAND-08**: CTA final + footer con nav secundaria
-- [ ] **LAND-09**: Sitio responsive (el diseño de referencia es desktop 1440px; adaptar a mobile/tablet)
+- [x] **LAND-08**: CTA final + footer con nav secundaria
+- [x] **LAND-09**: Sitio responsive (el diseño de referencia es desktop 1440px; adaptar a mobile/tablet)
 
 ### Especialistas (colección Payload)
 
@@ -36,7 +36,7 @@
 
 ### CMS / Admin
 
-- [ ] **CMS-01**: Payload CMS admin funcional para editar: stats del hero, especialidades, testimonios, tabla comparativa, y especialistas — sin tocar código
+- [x] **CMS-01**: Payload CMS admin funcional para editar: stats del hero, especialidades, testimonios, tabla comparativa, y especialistas — sin tocar código
 - [ ] **CMS-02**: Modelo de datos en Neon (Postgres) vía `@payloadcms/db-postgres`, usando URL pooler de Neon en producción
 
 ### Infraestructura
@@ -83,16 +83,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CMS-02 | Phase 1 | Pending |
 | INFR-01 | Phase 1 | Pending |
 | INFR-02 | Phase 1 | Pending |
-| LAND-01 | Phase 2 | Pending |
-| LAND-02 | Phase 2 | Pending |
-| LAND-03 | Phase 2 | Pending |
+| LAND-01 | Phase 2 | Complete |
+| LAND-02 | Phase 2 | Complete |
+| LAND-03 | Phase 2 | Complete |
 | LAND-04 | Phase 2 | Pending |
 | LAND-05 | Phase 2 | Pending |
 | LAND-06 | Phase 2 | Pending |
 | LAND-07 | Phase 2 | Pending |
-| LAND-08 | Phase 2 | Pending |
-| LAND-09 | Phase 2 | Pending |
-| CMS-01 | Phase 2 | Pending |
+| LAND-08 | Phase 2 | Complete |
+| LAND-09 | Phase 2 | Complete |
+| CMS-01 | Phase 2 | Complete |
 | ESPC-02 | Phase 2 | Pending |
 | FORM-01 | Phase 3 | Pending |
 | FORM-02 | Phase 3 | Pending |
@@ -103,6 +103,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EXPT-01 | Phase 4 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 21 total (corregido — el conteo previo de "24" era incorrecto)
 - Mapped to phases: 21
 - Unmapped: 0 ✓
