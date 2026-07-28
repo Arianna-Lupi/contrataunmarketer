@@ -11,6 +11,7 @@ import { NavFooter } from './globals/NavFooter'
 import { Hero } from './globals/Hero'
 import { StatsBand } from './globals/StatsBand'
 import { EspecialidadesSection } from './globals/EspecialidadesSection'
+import { Proceso } from './globals/Proceso'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -23,7 +24,7 @@ if (!process.env.PAYLOAD_SECRET) {
 
 export default buildConfig({
   collections: [Users, Especialidades],
-  globals: [NavFooter, Hero, StatsBand, EspecialidadesSection],
+  globals: [NavFooter, Hero, StatsBand, EspecialidadesSection, Proceso],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,
   sharp,

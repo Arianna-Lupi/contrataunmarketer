@@ -326,6 +326,8 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
     row-gap: 6px;
   }
   .role-arrow { display: none; }
+  .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+  .steps::before { display: none; }
 }
 
 /* ── max-width: 480px ── */
@@ -337,4 +339,5 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
     border-bottom: 1px solid var(--line-soft);
   }
   .stats .stat:last-child { border-bottom: none; }
+  .steps { grid-template-columns: 1fr; }
 }

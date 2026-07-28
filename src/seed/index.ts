@@ -154,6 +154,42 @@ async function seed() {
   })
   console.log('✓ Sembrado global "especialidades-section"')
 
+  await payload.updateGlobal({
+    slug: 'proceso-section',
+    data: {
+      sectionNumber: '02',
+      sectionLabel: 'Proceso',
+      title: 'De la búsqueda al resultado, en menos de una semana.',
+      subtitle: 'Sin filtrar 200 CVs. Sin entrevistas interminables. Sin riesgo.',
+      steps: [
+        {
+          time: 'Hoy',
+          title: 'Cuéntanos qué necesitas',
+          description:
+            'Llenas un formulario de 5 minutos. Un especialista te contacta en menos de 24 horas para afinar el perfil.',
+        },
+        {
+          time: 'En 48 horas',
+          title: 'Conoces a tu especialista',
+          description:
+            'Te presentamos hasta 3 candidatos validados que hacen match exacto. Sin candidatos aleatorios.',
+        },
+        {
+          time: 'Esta semana',
+          title: 'Arrancan los resultados',
+          description:
+            'Prueba de 2 semanas sin riesgo. Si no estás satisfecho, hacemos un rematch sin costo.',
+        },
+        {
+          time: 'Este mes',
+          title: 'Escala cuando quieras',
+          description: 'Agrega más especialistas, cambia de perfil o pausa. Tú controlas el equipo.',
+        },
+      ],
+    },
+  })
+  console.log('✓ Sembrado global "proceso-section"')
+
   console.log('Seed completo.')
   process.exit(0)
 }
