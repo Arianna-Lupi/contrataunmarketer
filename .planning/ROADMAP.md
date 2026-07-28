@@ -25,7 +25,11 @@ ContrataUnMarketer pasa de cero a un marketplace de matching funcional en cuatro
   1. La app Next.js (aunque sea con una página placeholder) carga correctamente en la URL pública de Hostinger.
   2. El admin de Payload (`/admin`) carga, permite crear un usuario/login, y los datos se persisten en Neon Postgres vía `@payloadcms/db-postgres` (usando la URL pooler de Neon).
   3. `DATABASE_URI` y `PAYLOAD_SECRET` se leen desde variables de entorno configuradas en hPanel, sin ningún secreto hardcodeado en el repo.
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Scaffold Payload 3.86.0 + Next.js 16 conectado a Neon real (migración + primer admin persistido), DEPLOY.md/README.md
+- [ ] 01-02-PLAN.md — Build standalone + smoke test local + deploy real a Hostinger (checkpoint humano, requiere hPanel)
 
 ### Phase 2: Landing Page A · Cobalto
 **Goal**: La landing completa se renderiza con la dirección visual A · Cobalto (Sora + Manrope, azul cobalto, layout de precisión suiza), responsive, con el contenido dinámico (stats, especialidades, testimonios, tabla comparativa) editable desde el admin de Payload sin tocar código.
@@ -69,7 +73,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundación Técnica y Deploy en Hostinger | 0/TBD | Not started | - |
+| 1. Fundación Técnica y Deploy en Hostinger | 0/2 | Not started | - |
 | 2. Landing Page A · Cobalto | 0/TBD | Not started | - |
 | 3. Formulario de Prospección | 0/TBD | Not started | - |
 | 4. Especialistas y Aplica como Experto | 0/TBD | Not started | - |
