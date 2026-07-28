@@ -21,7 +21,7 @@ export function Proceso({ block }: { block: ProcesoSectionBlockData }) {
           {(block.steps ?? []).map((step, i) => (
             <div className="step" key={i}>
               <div className="step-time">{step.time}</div>
-              <h4>{step.title}</h4>
+              <h3>{step.title}</h3>
               <p>{step.description}</p>
             </div>
           ))}

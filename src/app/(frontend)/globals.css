@@ -117,7 +117,7 @@ h1, h2, h3, h4 { font-family: var(--font-sora), sans-serif; letter-spacing: -0.0
   display: flex; flex-direction: column; gap: 26px;
   padding-bottom: 6px;
 }
-.aside-item h5 {
+.aside-item h2 {
   font-family: var(--font-sora), sans-serif;
   font-size: 14px; font-weight: 600; margin-bottom: 4px;
 }
@@ -225,7 +225,7 @@ h1, h2, h3, h4 { font-family: var(--font-sora), sans-serif; letter-spacing: -0.0
   font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--cobalt); margin-bottom: 14px;
 }
-.step h4 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+.step h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
 .step p { font-size: 14px; color: var(--muted); line-height: 1.65; }
 
 /* ── TESTIMONIOS ── */

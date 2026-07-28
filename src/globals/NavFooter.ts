@@ -3,8 +3,10 @@ import { validateHref } from '../lib/fieldValidators'
 
 export const NavFooter: GlobalConfig = {
   slug: 'nav-footer',
+  label: 'Navbar y Footer',
   admin: {
     group: 'Landing',
+    description: 'Logo, links de navegación, botones (CTAs) y footer — se muestran en todas las páginas.',
   },
   fields: [
     {

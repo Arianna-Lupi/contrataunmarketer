@@ -26,7 +26,7 @@ export function Hero({ block }: { block: HeroBlockData }) {
             {(block.guarantees ?? []).map((item, i) => (
               <div className="aside-item" key={i}>
                 <span className="aside-num">{item.number}</span>
-                <h5>{item.title}</h5>
+                <h2>{item.title}</h2>
                 <p>{item.description}</p>
               </div>
             ))}
