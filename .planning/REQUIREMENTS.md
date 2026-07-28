@@ -80,18 +80,33 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LAND-01 to LAND-09 | TBD | Pending |
-| ESPC-01 to ESPC-03 | TBD | Pending |
-| FORM-01 to FORM-04 | TBD | Pending |
-| EXPT-01 | TBD | Pending |
-| CMS-01 to CMS-02 | TBD | Pending |
-| INFR-01 to INFR-02 | TBD | Pending |
+| CMS-02 | Phase 1 | Pending |
+| INFR-01 | Phase 1 | Pending |
+| INFR-02 | Phase 1 | Pending |
+| LAND-01 | Phase 2 | Pending |
+| LAND-02 | Phase 2 | Pending |
+| LAND-03 | Phase 2 | Pending |
+| LAND-04 | Phase 2 | Pending |
+| LAND-05 | Phase 2 | Pending |
+| LAND-06 | Phase 2 | Pending |
+| LAND-07 | Phase 2 | Pending |
+| LAND-08 | Phase 2 | Pending |
+| LAND-09 | Phase 2 | Pending |
+| CMS-01 | Phase 2 | Pending |
+| ESPC-02 | Phase 2 | Pending |
+| FORM-01 | Phase 3 | Pending |
+| FORM-02 | Phase 3 | Pending |
+| FORM-03 | Phase 3 | Pending |
+| FORM-04 | Phase 3 | Pending |
+| ESPC-01 | Phase 4 | Pending |
+| ESPC-03 | Phase 4 | Pending |
+| EXPT-01 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 24 total
-- Mapped to phases: 0 (roadmap pendiente)
-- Unmapped: 24 ⚠️ (se resuelve en `/gsd-new-project` al generar ROADMAP.md)
+- v1 requirements: 21 total (corregido — el conteo previo de "24" era incorrecto)
+- Mapped to phases: 21
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-07-27*
-*Last updated: 2026-07-27 after initial definition*
+*Last updated: 2026-07-27 after roadmap creation*
