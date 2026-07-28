@@ -53,6 +53,22 @@ h1, h2, h3, h4 { font-family: var(--font-sora), sans-serif; letter-spacing: -0.0
 .nav-links a:hover { color: var(--ink); }
 .nav-cta { display: flex; align-items: center; gap: 12px; }
 
+.nav-toggle-checkbox { display: none; }
+.nav-toggle-label {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 22px;
+  cursor: pointer;
+}
+.nav-toggle-label span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+}
+
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--font-manrope), sans-serif;
@@ -258,7 +274,7 @@ tr:last-child td { border-bottom: none; }
 td:first-child { color: var(--ink); font-weight: 600; }
 td:nth-child(2) { color: var(--ink); font-weight: 600; background: var(--cobalt-wash); }
 .check { color: var(--cobalt); font-weight: 700; margin-right: 6px; }
-.cross { color: var(--faint); }
+.cross { color: var(--faint); margin-right: 6px; }
 
 /* ── CTA ── */
 .cta {
@@ -318,7 +334,21 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
 /* ── max-width: 768px ── */
 @media (max-width: 768px) {
   .hero h1 { font-size: 44px; }
-  .nav-links { display: none; }
+  .nav-toggle-label { display: flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px; left: 0; right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 8px 24px 16px;
+  }
+  .nav-links li { width: 100%; }
+  .nav-links a { display: block; padding: 10px 0; }
+  .nav-toggle-checkbox:checked ~ .nav-links { display: flex; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .section { padding: 64px 0; }
   .section-head { grid-template-columns: 1fr; }
@@ -327,6 +357,9 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
     grid-template-areas: "idx name" "desc desc";
     row-gap: 6px;
   }
+  .role-idx { grid-area: idx; }
+  .role-name { grid-area: name; }
+  .role-desc { grid-area: desc; }
   .role-arrow { display: none; }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .steps::before { display: none; }
