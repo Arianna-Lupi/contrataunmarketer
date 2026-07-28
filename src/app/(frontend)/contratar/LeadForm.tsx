@@ -2,18 +2,11 @@
 
 import { useActionState, useRef } from 'react'
 
+import { PRESUPUESTO_OPTIONS } from '@/lib/leadOptions'
+
 import { initialLeadFormState, submitLeadAction } from './actions'
 
 type Especialidad = { id: string; name: string }
-
-const PRESUPUESTO_OPTIONS = [
-  { value: 'menos-500', label: 'Menos de $500 USD/mes' },
-  { value: '500-1500', label: '$500 - $1,500 USD/mes' },
-  { value: '1500-3000', label: '$1,500 - $3,000 USD/mes' },
-  { value: '3000-6000', label: '$3,000 - $6,000 USD/mes' },
-  { value: 'mas-6000', label: 'Más de $6,000 USD/mes' },
-  { value: 'prefiero-conversarlo', label: 'Prefiero conversarlo con un especialista' },
-]
 
 export function LeadForm({ especialidades }: { especialidades: Especialidad[] }) {
   const [state, formAction, isPending] = useActionState(submitLeadAction, initialLeadFormState)

@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { PRESUPUESTO_OPTIONS } from '@/lib/leadOptions'
+
 // Collection del core value de la v1 (FORM-01 a FORM-04): guarda cada envío
 // del formulario de prospección de /contratar. Esta Collection está pensada
 // para crecer — cuando lleguen las preguntas reales de ClickUp, se agregan
@@ -39,12 +41,14 @@ export const Leads: CollectionConfig = {
       type: 'text',
       required: true,
       label: 'Nombre de empresa',
+      maxLength: 200,
     },
     {
       name: 'contactName',
       type: 'text',
       required: true,
       label: 'Nombre de contacto',
+      maxLength: 200,
     },
     {
       name: 'contactEmail',
@@ -56,6 +60,7 @@ export const Leads: CollectionConfig = {
       name: 'contactPhone',
       type: 'text',
       label: 'Teléfono de contacto',
+      maxLength: 30,
     },
     {
       name: 'especialidad',
@@ -70,19 +75,13 @@ export const Leads: CollectionConfig = {
       type: 'textarea',
       required: true,
       label: 'Descripción de la necesidad',
+      maxLength: 2000,
     },
     {
       name: 'presupuestoEstimado',
       type: 'select',
       label: 'Presupuesto estimado',
-      options: [
-        { label: 'Menos de $500 USD/mes', value: 'menos-500' },
-        { label: '$500 - $1,500 USD/mes', value: '500-1500' },
-        { label: '$1,500 - $3,000 USD/mes', value: '1500-3000' },
-        { label: '$3,000 - $6,000 USD/mes', value: '3000-6000' },
-        { label: 'Más de $6,000 USD/mes', value: 'mas-6000' },
-        { label: 'Prefiero conversarlo con un especialista', value: 'prefiero-conversarlo' },
-      ],
+      options: [...PRESUPUESTO_OPTIONS],
     },
     {
       name: 'status',
