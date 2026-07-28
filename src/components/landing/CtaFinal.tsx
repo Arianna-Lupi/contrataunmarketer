@@ -1,24 +1,22 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import type { Page } from '@/payload-types'
 
-export async function CtaFinal() {
-  const payload = await getPayload({ config })
-  const cta = await payload.findGlobal({ slug: 'cta-final' })
+type CtaFinalBlockData = Extract<Page['layout'][number], { blockType: 'ctaFinal' }>
 
+export function CtaFinal({ block }: { block: CtaFinalBlockData }) {
   return (
     <section className="cta">
       <h2>
-        {cta.headline}
+        {block.headline}
         <br />
-        <em>{cta.headlineAccent}</em>
+        <em>{block.headlineAccent}</em>
       </h2>
-      <p>{cta.subcopy}</p>
+      <p>{block.subcopy}</p>
       <div className="cta-group">
-        <a href={cta.ctaPrimaryHref ?? '#'} className="btn btn-white btn-lg">
-          {cta.ctaPrimaryLabel}
+        <a href={block.ctaPrimaryHref ?? '#'} className="btn btn-white btn-lg">
+          {block.ctaPrimaryLabel}
         </a>
-        <a href={cta.ctaSecondaryHref ?? '#'} className="btn btn-dark-ghost btn-lg">
-          {cta.ctaSecondaryLabel}
+        <a href={block.ctaSecondaryHref ?? '#'} className="btn btn-dark-ghost btn-lg">
+          {block.ctaSecondaryLabel}
         </a>
       </div>
     </section>

@@ -1,22 +1,27 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
+import type { Page } from '@/payload-types'
 
-export async function Especialidades() {
+type EspecialidadesSectionBlockData = Extract<
+  Page['layout'][number],
+  { blockType: 'especialidadesSection' }
+>
+
+export async function Especialidades({ block }: { block: EspecialidadesSectionBlockData }) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({ collection: 'especialidades', limit: 100 })
-  const section = await payload.findGlobal({ slug: 'especialidades-section' })
 
   return (
     <section id="especialidades">
       <div className="shell section">
         <div className="section-head">
           <div className="section-label">
-            <b>{section.sectionNumber}</b>
-            {section.sectionLabel}
+            <b>{block.sectionNumber}</b>
+            {block.sectionLabel}
           </div>
           <div>
-            <h2 className="section-title">{section.title}</h2>
-            <p className="section-sub">{section.subtitle}</p>
+            <h2 className="section-title">{block.title}</h2>
+            <p className="section-sub">{block.subtitle}</p>
           </div>
         </div>
 
@@ -32,7 +37,7 @@ export async function Especialidades() {
         </div>
 
         <div className="tags-wrap">
-          {(section.tags ?? []).map((tag, i) => (
+          {(block.tags ?? []).map((tag, i) => (
             <span className="tag" key={i}>
               {tag.label}
             </span>

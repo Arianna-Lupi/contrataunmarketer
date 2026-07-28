@@ -1,21 +1,22 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import type { Page } from '@/payload-types'
 
-export async function Comparacion() {
-  const payload = await getPayload({ config })
-  const section = await payload.findGlobal({ slug: 'comparacion-section' })
+type ComparacionSectionBlockData = Extract<
+  Page['layout'][number],
+  { blockType: 'comparacionSection' }
+>
 
+export function Comparacion({ block }: { block: ComparacionSectionBlockData }) {
   return (
     <section>
       <div className="shell section" style={{ paddingTop: 0 }}>
         <div className="section-head">
           <div className="section-label">
-            <b>{section.sectionNumber}</b>
-            {section.sectionLabel}
+            <b>{block.sectionNumber}</b>
+            {block.sectionLabel}
           </div>
           <div>
-            <h2 className="section-title">{section.title}</h2>
-            <p className="section-sub">{section.subtitle}</p>
+            <h2 className="section-title">{block.title}</h2>
+            <p className="section-sub">{block.subtitle}</p>
           </div>
         </div>
 
@@ -23,14 +24,14 @@ export async function Comparacion() {
           <table>
             <thead>
               <tr>
-                <th>{section.criterioColumnLabel}</th>
-                {(section.columnHeaders ?? []).map((col, i) => (
+                <th>{block.criterioColumnLabel}</th>
+                {(block.columnHeaders ?? []).map((col, i) => (
                   <th key={i}>{col.label}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {(section.rows ?? []).map((row, i) => (
+              {(block.rows ?? []).map((row, i) => (
                 <tr key={i}>
                   <td>{row.criterio}</td>
                   {(row.cells ?? []).map((cell, j) => (

@@ -1,22 +1,27 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
+import type { Page } from '@/payload-types'
 
-export async function Testimonios() {
+type TestimoniosSectionBlockData = Extract<
+  Page['layout'][number],
+  { blockType: 'testimoniosSection' }
+>
+
+export async function Testimonios({ block }: { block: TestimoniosSectionBlockData }) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({ collection: 'testimonios', limit: 10 })
-  const section = await payload.findGlobal({ slug: 'testimonios-section' })
 
   return (
     <section id="resultados">
       <div className="shell section">
         <div className="section-head">
           <div className="section-label">
-            <b>{section.sectionNumber}</b>
-            {section.sectionLabel}
+            <b>{block.sectionNumber}</b>
+            {block.sectionLabel}
           </div>
           <div>
-            <h2 className="section-title">{section.title}</h2>
-            <p className="section-sub">{section.subtitle}</p>
+            <h2 className="section-title">{block.title}</h2>
+            <p className="section-sub">{block.subtitle}</p>
           </div>
         </div>
 

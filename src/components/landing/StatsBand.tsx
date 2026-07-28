@@ -1,14 +1,12 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import type { Page } from '@/payload-types'
 
-export async function StatsBand() {
-  const payload = await getPayload({ config })
-  const statsBand = await payload.findGlobal({ slug: 'stats-band' })
+type StatsBandBlockData = Extract<Page['layout'][number], { blockType: 'statsBand' }>
 
+export function StatsBand({ block }: { block: StatsBandBlockData }) {
   return (
     <div className="shell">
       <div className="stats">
-        {(statsBand.stats ?? []).map((stat, i) => (
+        {(block.stats ?? []).map((stat, i) => (
           <div className="stat" key={i}>
             <div className="stat-num">
               {stat.value}

@@ -1,31 +1,29 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import type { Page } from '@/payload-types'
 
-export async function Hero() {
-  const payload = await getPayload({ config })
-  const hero = await payload.findGlobal({ slug: 'hero' })
+type HeroBlockData = Extract<Page['layout'][number], { blockType: 'hero' }>
 
+export function Hero({ block }: { block: HeroBlockData }) {
   return (
     <header className="hero">
       <div className="shell">
         <div className="hero-grid">
           <div>
-            <div className="kicker">{hero.kicker}</div>
+            <div className="kicker">{block.kicker}</div>
             <h1>
-              {hero.headline} <em>{hero.headlineAccent}</em>
+              {block.headline} <em>{block.headlineAccent}</em>
             </h1>
-            <p className="hero-sub">{hero.subcopy}</p>
+            <p className="hero-sub">{block.subcopy}</p>
             <div className="hero-ctas">
-              <a href={hero.ctaPrimaryHref ?? '#'} className="btn btn-solid btn-lg">
-                {hero.ctaPrimaryLabel}
+              <a href={block.ctaPrimaryHref ?? '#'} className="btn btn-solid btn-lg">
+                {block.ctaPrimaryLabel}
               </a>
-              <a href={hero.ctaSecondaryHref ?? '#'} className="btn btn-ghost btn-lg">
-                {hero.ctaSecondaryLabel}
+              <a href={block.ctaSecondaryHref ?? '#'} className="btn btn-ghost btn-lg">
+                {block.ctaSecondaryLabel}
               </a>
             </div>
           </div>
           <aside className="hero-aside">
-            {(hero.guarantees ?? []).map((item, i) => (
+            {(block.guarantees ?? []).map((item, i) => (
               <div className="aside-item" key={i}>
                 <span className="aside-num">{item.number}</span>
                 <h5>{item.title}</h5>

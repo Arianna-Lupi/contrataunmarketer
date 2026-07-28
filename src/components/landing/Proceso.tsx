@@ -1,26 +1,24 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import type { Page } from '@/payload-types'
 
-export async function Proceso() {
-  const payload = await getPayload({ config })
-  const section = await payload.findGlobal({ slug: 'proceso-section' })
+type ProcesoSectionBlockData = Extract<Page['layout'][number], { blockType: 'procesoSection' }>
 
+export function Proceso({ block }: { block: ProcesoSectionBlockData }) {
   return (
     <section id="como-funciona" className="process-band">
       <div className="shell section">
         <div className="section-head">
           <div className="section-label">
-            <b>{section.sectionNumber}</b>
-            {section.sectionLabel}
+            <b>{block.sectionNumber}</b>
+            {block.sectionLabel}
           </div>
           <div>
-            <h2 className="section-title">{section.title}</h2>
-            <p className="section-sub">{section.subtitle}</p>
+            <h2 className="section-title">{block.title}</h2>
+            <p className="section-sub">{block.subtitle}</p>
           </div>
         </div>
 
         <div className="steps">
-          {(section.steps ?? []).map((step, i) => (
+          {(block.steps ?? []).map((step, i) => (
             <div className="step" key={i}>
               <div className="step-time">{step.time}</div>
               <h4>{step.title}</h4>
