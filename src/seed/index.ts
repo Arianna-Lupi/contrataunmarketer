@@ -30,6 +30,7 @@ async function seed() {
       footerNavLinks: [
         { label: 'Cómo funciona', href: '#como-funciona' },
         { label: 'Especialidades', href: '#especialidades' },
+        { label: 'Especialistas', href: '/especialistas' },
         { label: 'Para freelancers', href: '/aplica-como-experto' },
         { label: 'Blog', href: '#' },
       ],

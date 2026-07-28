@@ -418,6 +418,7 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   .cta h2 { font-size: 36px; }
   .form-row { grid-template-columns: 1fr; }
   .lead-card { padding: 28px 24px; }
+  .especialistas-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ── max-width: 480px ── */
@@ -435,4 +436,5 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   .nav-inner { flex-wrap: wrap; row-gap: 8px; }
   .shell { padding: 0 20px; }
   .lead-card { padding: 24px 20px; }
+  .especialistas-grid { grid-template-columns: 1fr; }
 }
