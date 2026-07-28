@@ -5,15 +5,23 @@ import type { CollectionConfig } from 'payload'
 // `especialistas` — Ari revisa cada aplicación manualmente desde /admin y
 // decide si promueve al aplicante (proceso manual, per 04-CONTEXT.md).
 //
-// Mismo patrón exacto de `Leads.ts`: `create` público a propósito porque el
-// Server Action `submitAplicacionAction` (src/app/(frontend)/aplica-como-experto/actions.ts)
-// crea la aplicación vía la Local API de Payload (que bypassea `access`);
-// `read`/`update`/`delete` quedan restringidos a Ari autenticada porque esta
-// Collection guarda el email/portfolio de terceros.
+// CR-01: el default real de Payload cuando una Collection no declara `access`
+// ya es `Boolean(req.user)` para create/read/update/delete (no público, al
+// revés de lo que decía este comentario antes). Por eso `create` NO necesita
+// (ni debe) forzarse a `() => true`: el Server Action `submitAplicacionAction`
+// (src/app/(frontend)/aplica-como-experto/actions.ts) crea la aplicación vía
+// la Local API de Payload, que bypassea `access` por defecto
+// (`overrideAccess: true` salvo que se pase `overrideAccess: false`
+// explícitamente, cosa que `actions.ts` no hace). Dejar `create` público solo
+// abría un `POST /api/aplicaciones-especialista` anónimo que se saltaba el
+// honeypot, el guard de tiempo y las validaciones de formato (que solo viven
+// en `actions.ts`), y permitía inyectar `status` arbitrario. `read`/`update`/
+// `delete` quedan restringidos a Ari autenticada porque esta Collection
+// guarda el email/portfolio de terceros.
 export const AplicacionesEspecialista: CollectionConfig = {
   slug: 'aplicaciones-especialista',
   access: {
-    create: () => true,
+    create: () => false,
     read: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => Boolean(req.user),

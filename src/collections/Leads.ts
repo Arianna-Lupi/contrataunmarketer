@@ -9,22 +9,21 @@ import { PRESUPUESTO_OPTIONS } from '@/lib/leadOptions'
 // existentes (FORM-04).
 export const Leads: CollectionConfig = {
   slug: 'leads',
-  // CR-01: sin este bloque, Payload defaultea a acceso público (`() => true`)
-  // para create/read/update/delete vía el API REST/GraphQL, filtrando el PII
-  // de todos los leads y permitiendo escritura/borrado arbitrarios saltándose
-  // por completo las protecciones de `actions.ts` (honeypot, guard de tiempo,
-  // status hardcodeado).
-  //
-  // `create` permanece público a propósito: el Server Action
+  // CR-01: el default real de Payload cuando una Collection no declara
+  // `access` ya es `Boolean(req.user)` para create/read/update/delete (no
+  // público — el comentario anterior de este bloque afirmaba lo contrario y
+  // eso fue lo que llevó a abrir `create: () => true` por error). Por eso
+  // `create` NO necesita forzarse a público: el Server Action
   // `submitLeadAction` (src/app/(frontend)/contratar/actions.ts) crea leads
   // para visitantes anónimos vía la Local API de Payload, y la Local API
   // bypassea `access` por defecto (`overrideAccess: true` salvo que se pase
   // `overrideAccess: false` explícitamente, cosa que `actions.ts` no hace).
-  // Por lo tanto este `create: () => true` solo cierra el `POST /api/leads`
-  // público del REST/GraphQL; el flujo de creación desde el formulario sigue
-  // funcionando sin cambios.
+  // Dejar `create` público solo abría un `POST /api/leads` anónimo que se
+  // saltaba el honeypot, el guard de tiempo y el status hardcodeado — el
+  // flujo de creación desde el formulario sigue funcionando exactamente
+  // igual con `create: () => false`.
   access: {
-    create: () => true,
+    create: () => false,
     read: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => Boolean(req.user),
