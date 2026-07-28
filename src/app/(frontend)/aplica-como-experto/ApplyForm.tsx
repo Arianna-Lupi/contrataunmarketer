@@ -38,6 +38,7 @@ export function ApplyForm({ especialidades }: { especialidades: Especialidad[] }
           Nombre
         </label>
         <input className="form-input" id="nombre" type="text" name="nombre" required />
+        {state.errors?.nombre && <p className="form-error">{state.errors.nombre}</p>}
       </div>
 
       <div className="form-group">
@@ -52,6 +53,7 @@ export function ApplyForm({ especialidades }: { especialidades: Especialidad[] }
             </option>
           ))}
         </select>
+        {state.errors?.especialidad && <p className="form-error">{state.errors.especialidad}</p>}
       </div>
 
       <div className="form-group">
@@ -59,6 +61,7 @@ export function ApplyForm({ especialidades }: { especialidades: Especialidad[] }
           Email
         </label>
         <input className="form-input" id="email" type="email" name="email" required />
+        {state.errors?.email && <p className="form-error">{state.errors.email}</p>}
       </div>
 
       <div className="form-group">
@@ -73,6 +76,7 @@ export function ApplyForm({ especialidades }: { especialidades: Especialidad[] }
           placeholder="https://"
           required
         />
+        {state.errors?.portfolioUrl && <p className="form-error">{state.errors.portfolioUrl}</p>}
       </div>
 
       {state.status === 'error' && state.message && (
