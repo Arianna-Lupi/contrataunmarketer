@@ -9,6 +9,7 @@ import {
   isHoneypotFilled,
   isSubmittedTooFast,
 } from '@/lib/fieldValidators'
+import { PRESUPUESTO_VALUES } from '@/lib/leadOptions'
 
 export type LeadFormState = {
   status: 'idle' | 'success' | 'error'
@@ -31,7 +32,19 @@ export async function submitLeadAction(
   // Guardia de tiempo: bots que autocompletan y envían al instante. Se evalúa
   // antes de validar el resto de los campos para no perder tiempo con un
   // envío que ya se sabe descartable.
-  const renderedAt = Number(formData.get('renderedAt'))
+  //
+  // WR-01: un bot que arma su propio POST puede omitir `renderedAt` por
+  // completo. `formData.get('renderedAt')` devuelve `null` en ese caso, y
+  // `Number(null) === 0` es un valor finito, por lo que `isSubmittedTooFast(0)`
+  // evalúa `Date.now() - 0 < 2000` → siempre `false`, desactivando el guard.
+  // Por eso el campo crudo se valida como string ANTES de convertirlo a
+  // número: si está ausente, vacío o no es numérico, se trata como
+  // sospechoso (rechazado), nunca como "ya pasó tiempo de sobra".
+  const renderedAtRaw = formData.get('renderedAt')
+  const renderedAt =
+    typeof renderedAtRaw === 'string' && renderedAtRaw.trim().length > 0
+      ? Number(renderedAtRaw)
+      : NaN
   if (!Number.isFinite(renderedAt) || isSubmittedTooFast(renderedAt)) {
     return { status: 'error', message: 'No pudimos procesar tu solicitud, intenta de nuevo.' }
   }
@@ -80,15 +93,27 @@ export async function submitLeadAction(
     status: 'nuevo',
   }
   if (contactPhoneRaw.length > 0) data.contactPhone = contactPhoneRaw
-  if (presupuestoEstimadoRaw.length > 0) {
+  // WR-03: `presupuestoEstimadoRaw` es un string arbitrario tomado de
+  // `formData`; el `as` de abajo solo silencia TypeScript, no valida nada en
+  // runtime. Se verifica explícitamente contra el set de valores válidos
+  // (misma fuente de verdad que usan `Leads.ts` y `LeadForm.tsx`) y, si no
+  // coincide, se omite el campo por completo en vez de confiar en el string
+  // o dejar que `payload.create` reviente con un error genérico.
+  if (
+    presupuestoEstimadoRaw.length > 0 &&
+    (PRESUPUESTO_VALUES as readonly string[]).includes(presupuestoEstimadoRaw)
+  ) {
     data.presupuestoEstimado = presupuestoEstimadoRaw as RequiredDataFromCollectionSlug<'leads'>['presupuestoEstimado']
   }
 
   try {
     const payload = await getPayload({ config })
     await payload.create({ collection: 'leads', data })
-  } catch {
-    console.error('Error al crear un lead desde /contratar.')
+  } catch (error) {
+    // WR-02: se loguea el error real (nunca el objeto `data`, que contiene
+    // PII) para poder diagnosticar fallos en producción — antes se perdía
+    // por completo con un `catch {}` que descartaba la excepción.
+    console.error('Error al crear un lead desde /contratar.', error)
     return {
       status: 'error',
       message: 'Ocurrió un error al enviar tu solicitud. Intenta de nuevo en unos minutos.',
