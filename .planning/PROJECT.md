@@ -1,0 +1,84 @@
+# ContrataUnMarketer
+
+## What This Is
+
+Web de marketplace/matching que conecta empresas con especialistas de marketing, desarrollo y automatización con IA validados en LATAM (SEO, paid media, dev, growth, contenido, etc.). Reemplaza el proyecto anterior de "agencia AprendoClub", que se descartó. Inspirado en marketerhire.com: empresas prospectan tanto equipos completos como especialistas individuales para outsourcing puntual ("¿necesitas un SEO? contrátalo aquí"). Construida en Payload CMS, DB en Neon, hosting en Hostinger.
+
+## Core Value
+
+Que una empresa pueda completar el formulario de prospección y quedar en proceso de matching con un especialista validado — ese flujo (landing → form → lead capturado) es lo que debe funcionar sí o sí para la v1.
+
+## Business Context
+
+- **Customer**: Empresas (LATAM/EE.UU.) que necesitan contratar especialistas de marketing/dev/IA, sin pasar por reclutamiento tradicional
+- **Revenue model**: Matching/placement — "solo pagas si contratas" (según copy del diseño; modelo exacto de cobro a validar con Ari)
+- **Success metric**: Leads calificados generados por el formulario de prospección
+- **Strategy notes**: Cloud Design de Ari (claude.ai/design, proyecto "CONTRATAUNMARKETER") tiene todo el copy aprobado; inspiración de producto: https://marketerhire.com
+
+## Requirements
+
+### Validated
+
+(None yet — ship to validate)
+
+### Active
+
+- [ ] Landing page con dirección visual **A · Cobalto** (Sora + Manrope, azul cobalto, layout de precisión suiza) — copy y estructura ya definidos en Claude Design
+- [ ] Secciones: Nav, Hero, Stats (500+ especialistas, 48h match, 95% tasa contratación, 60% ahorro), Especialidades (8 roles + tags), Proceso (4 pasos), Testimonios, Comparación (tabla vs. freelancer/agencia/interno), CTA final, Footer
+- [ ] Formulario de prospección (tipo lead-gen) — campos estándar por ahora (empresa, especialidad buscada, necesidad, presupuesto, contacto); se ajusta cuando lleguen las preguntas de ClickUp
+- [ ] Colección de especialistas en Payload (perfil: nombre, foto, especialidad, skills, disponibilidad) para soportar el pivot de outsourcing individual estilo MarketerHire
+- [ ] Página/flujo "Aplica como experto" (candidatos que quieren sumarse a la base de talento)
+- [ ] Payload CMS admin para que Ari edite copy/contenido sin tocar código
+- [ ] DB en Neon (Postgres), hosting en Hostinger
+- [ ] Responsive (mobile-first, el diseño de referencia es desktop 1440px)
+
+### Out of Scope
+
+- Web de agencia "AprendoClub" — proyecto descartado, no se retoma
+- Preguntas específicas del formulario (vienen de ClickUp) — v1 usa campos estándar, se refina después
+- Dashboard de matching/backoffice para gestionar leads manualmente — no mencionado aún, evaluar en milestone futuro
+- Pagos/checkout online — el modelo "solo pagas si contratas" sugiere facturación manual, no billing automatizado en v1
+
+## Context
+
+- Cliente: Ari (a través de intermediario que dejó el transcript/brief). Pivot de negocio: de agencia de SEO a marketplace de outsourcing de especialistas (marketing, dev, IA), similar a MarketerHire.
+- Todo el copy y las 3 direcciones de diseño están en un proyecto de Claude Design ("CONTRATAUNMARKETER", importado vía DesignSync). Se leyeron y respaldaron localmente en `.planning/design-reference/`.
+- Las 3 direcciones (A Cobalto, B Arena, C Tinta) comparten el mismo copy/estructura, solo cambia tipografía/paleta/layout. Se eligió **A · Cobalto**.
+- Ari va a ir dando feedback incremental a medida que se vea el primer avance.
+- Preguntas del formulario de prospección viven en ClickUp — pendientes de recibir, se integrarán en una iteración posterior.
+
+## Constraints
+
+- **Timeline**: Deadline objetivo: inicios de agosto 2026 (revisión de avance la semana del 2026-08-03)
+- **Tech stack**: Payload CMS + Neon (Postgres) + Hostinger (hosting) — stack fijado por el usuario, no explorar alternativas
+- **Diseño**: Debe respetar la dirección visual A · Cobalto ya validada en Claude Design; no rediseñar desde cero
+- **Copy**: El copy de la landing ya está aprobado en Claude Design — usar tal cual, solo adaptar si el pivot de especialistas individuales lo requiere
+
+## Key Decisions
+
+| Decision | Rationale | Outcome |
+|----------|-----------|---------|
+| Dirección visual A · Cobalto | Elegida por Juan sobre B (Arena) y C (Tinta) | — Pending |
+| Colección de especialistas en Payload | Soporta el pivot a outsourcing individual (estilo MarketerHire) que Ari quiere | — Pending |
+| Form de prospección con campos estándar en v1 | Preguntas reales de ClickUp aún no llegaron; evita bloquear el arranque | — Pending |
+| Payload CMS + Neon + Hostinger | Stack decidido de antemano por el usuario | — Pending |
+
+## Evolution
+
+This document evolves at phase transitions and milestone boundaries.
+
+**After each phase transition** (via `/gsd-transition`):
+1. Requirements invalidated? → Move to Out of Scope with reason
+2. Requirements validated? → Move to Validated with phase reference
+3. New requirements emerged? → Add to Active
+4. Decisions to log? → Add to Key Decisions
+5. "What This Is" still accurate? → Update if drifted
+
+**After each milestone** (via `/gsd-complete-milestone`):
+1. Full review of all sections
+2. Core Value check — still the right priority?
+3. Audit Out of Scope — reasons still valid?
+4. Update Context with current state
+
+---
+*Last updated: 2026-07-27 after initialization*
