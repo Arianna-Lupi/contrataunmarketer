@@ -10,8 +10,8 @@
 - [x] **LAND-01**: Nav sticky con logo, links (Cómo funciona, Especialidades, Resultados) y CTAs (Aplica como experto / Contratar ahora), estilo dirección A · Cobalto
 - [x] **LAND-02**: Hero con kicker, H1, subcopy, 2 CTAs y aside de 3 garantías (solo pagas si contratas / prueba 2 semanas / rematch sin costo)
 - [x] **LAND-03**: Banda de stats (500+ especialistas, 48h match, 95% tasa contratación, 60% ahorro) editable desde Payload
-- [ ] **LAND-04**: Sección Especialidades — 8 roles (SEO, Paid Media, Desarrollo Web, Automatización e IA, Contenido, Analytics, Growth Marketing, E-commerce) + tags de skills, gestionados como contenido de Payload (no hardcodeados)
-- [ ] **LAND-05**: Sección Proceso — 4 pasos (Hoy / 48h / Esta semana / Este mes)
+- [x] **LAND-04**: Sección Especialidades — 8 roles (SEO, Paid Media, Desarrollo Web, Automatización e IA, Contenido, Analytics, Growth Marketing, E-commerce) + tags de skills, gestionados como contenido de Payload (no hardcodeados)
+- [x] **LAND-05**: Sección Proceso — 4 pasos (Hoy / 48h / Esta semana / Este mes)
 - [ ] **LAND-06**: Sección Testimonios (3 casos con resultado destacado, nombre, rol, empresa)
 - [ ] **LAND-07**: Tabla comparativa (Contrataunmarketer vs. freelancer sin filtro vs. agencia tradicional vs. contratación interna)
 - [x] **LAND-08**: CTA final + footer con nav secundaria
@@ -20,7 +20,7 @@
 ### Especialistas (colección Payload)
 
 - [ ] **ESPC-01**: Colección "Especialistas" en Payload con campos: nombre, foto, especialidad (relación a categorías de especialidad), skills/tags, disponibilidad, bio corta
-- [ ] **ESPC-02**: Los 8 roles de especialidad son un contenido gestionable (colección o global), no texto fijo en el frontend
+- [x] **ESPC-02**: Los 8 roles de especialidad son un contenido gestionable (colección o global), no texto fijo en el frontend
 - [ ] **ESPC-03**: Página o sección que liste especialistas disponibles por especialidad (para soportar el pivot de outsourcing individual estilo MarketerHire)
 
 ### Formulario de prospección
@@ -86,14 +86,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LAND-01 | Phase 2 | Complete |
 | LAND-02 | Phase 2 | Complete |
 | LAND-03 | Phase 2 | Complete |
-| LAND-04 | Phase 2 | Pending |
-| LAND-05 | Phase 2 | Pending |
+| LAND-04 | Phase 2 | Complete |
+| LAND-05 | Phase 2 | Complete |
 | LAND-06 | Phase 2 | Pending |
 | LAND-07 | Phase 2 | Pending |
 | LAND-08 | Phase 2 | Complete |
 | LAND-09 | Phase 2 | Complete |
 | CMS-01 | Phase 2 | Complete |
-| ESPC-02 | Phase 2 | Pending |
+| ESPC-02 | Phase 2 | Complete |
 | FORM-01 | Phase 3 | Pending |
 | FORM-02 | Phase 3 | Pending |
 | FORM-03 | Phase 3 | Pending |
