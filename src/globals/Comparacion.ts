@@ -25,6 +25,11 @@ export const Comparacion: GlobalConfig = {
       type: 'textarea',
     },
     {
+      name: 'criterioColumnLabel',
+      type: 'text',
+      defaultValue: 'Criterio',
+    },
+    {
       name: 'columnHeaders',
       type: 'array',
       minRows: 4,

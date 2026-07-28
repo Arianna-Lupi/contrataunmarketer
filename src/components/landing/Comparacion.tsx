@@ -23,7 +23,7 @@ export async function Comparacion() {
           <table>
             <thead>
               <tr>
-                <th>Criterio</th>
+                <th>{section.criterioColumnLabel}</th>
                 {(section.columnHeaders ?? []).map((col, i) => (
                   <th key={i}>{col.label}</th>
                 ))}

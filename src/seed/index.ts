@@ -249,6 +249,7 @@ async function seed() {
       title: 'Por qué somos diferentes.',
       subtitle:
         'No somos una bolsa de trabajo ni una agencia tradicional. Somos un sistema de matching con una base de talento ya validada.',
+      criterioColumnLabel: 'Criterio',
       columnHeaders: [
         { label: 'Contrataunmarketer' },
         { label: 'Freelancer sin filtro' },
