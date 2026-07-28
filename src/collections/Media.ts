@@ -11,10 +11,11 @@ const dirname = path.dirname(filename)
 // v1, configurar un storage remoto es infraestructura de Hostinger, fuera de
 // esta fase de producto).
 //
-// Mismo patrón de `access` invertido de `Leads.ts`: lectura pública porque
-// las fotos deben poder mostrarse en /especialistas sin login; escritura
-// solo para Ari autenticada, ya que ningún formulario público sube a esta
-// Collection.
+// Lectura pública porque las fotos deben poder mostrarse en /especialistas
+// sin login; escritura solo para Ari autenticada, ya que ningún formulario
+// público sube a esta Collection. (El default real de Payload sin `access`
+// explícito ya es `Boolean(req.user)` para todas las operaciones — no
+// público — pero se declara explícito acá para dejar claro el intento.)
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {

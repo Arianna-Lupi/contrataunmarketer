@@ -4,10 +4,10 @@ import type { CollectionConfig } from 'payload'
 // /especialistas. Contenido de marketing que Ari carga a mano desde /admin —
 // a diferencia de `leads`/`aplicaciones-especialista`, nunca hay un formulario
 // público que escriba en esta Collection, por eso `read` es el único acceso
-// público. `create`/`update`/`delete` quedan restringidos a Ari autenticada,
-// cerrando desde el día uno el mismo hueco de seguridad que el code review
-// encontró en `Leads` en Fase 3 (sin `access` explícito, Payload defaultea a
-// público en REST/GraphQL).
+// público. `create`/`update`/`delete` quedan restringidos a Ari autenticada.
+// (El default real de Payload sin `access` explícito ya es `Boolean(req.user)`
+// para todas las operaciones — no público — pero se declara explícito acá
+// para dejar claro el intento y no depender de un default implícito.)
 export const Especialistas: CollectionConfig = {
   slug: 'especialistas',
   access: {
