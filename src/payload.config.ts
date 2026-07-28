@@ -8,6 +8,7 @@ import sharp from 'sharp'
 import { Users } from './collections/Users'
 import { NavFooter } from './globals/NavFooter'
 import { Hero } from './globals/Hero'
+import { StatsBand } from './globals/StatsBand'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -20,7 +21,7 @@ if (!process.env.PAYLOAD_SECRET) {
 
 export default buildConfig({
   collections: [Users],
-  globals: [NavFooter, Hero],
+  globals: [NavFooter, Hero, StatsBand],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,
   sharp,

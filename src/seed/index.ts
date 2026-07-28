@@ -69,6 +69,19 @@ async function seed() {
   })
   console.log('✓ Sembrado global "hero"')
 
+  await payload.updateGlobal({
+    slug: 'stats-band',
+    data: {
+      stats: [
+        { value: '500', suffix: '+', label: 'Especialistas validados' },
+        { value: '48', suffix: 'h', label: 'Tiempo promedio de match' },
+        { value: '95', suffix: '%', label: 'Tasa de contratación' },
+        { value: '60', suffix: '%', label: 'Ahorro vs. contratar en EE.UU.' },
+      ],
+    },
+  })
+  console.log('✓ Sembrado global "stats-band"')
+
   console.log('Seed completo.')
   process.exit(0)
 }
