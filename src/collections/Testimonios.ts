@@ -13,6 +13,7 @@ export const Testimonios: CollectionConfig = {
       name: 'order',
       type: 'number',
       required: true,
+      unique: true,
     },
     {
       name: 'resultLabel',
@@ -28,6 +29,7 @@ export const Testimonios: CollectionConfig = {
       name: 'authorInitials',
       type: 'text',
       required: true,
+      maxLength: 4,
     },
     {
       name: 'authorName',

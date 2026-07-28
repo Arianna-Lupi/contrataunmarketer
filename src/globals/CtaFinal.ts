@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { validateHref } from '../lib/fieldValidators'
 
 export const CtaFinal: GlobalConfig = {
   slug: 'cta-final',
@@ -26,6 +27,7 @@ export const CtaFinal: GlobalConfig = {
       name: 'ctaPrimaryHref',
       type: 'text',
       defaultValue: '/contratar',
+      validate: validateHref,
     },
     {
       name: 'ctaSecondaryLabel',
@@ -35,6 +37,7 @@ export const CtaFinal: GlobalConfig = {
       name: 'ctaSecondaryHref',
       type: 'text',
       defaultValue: '/aplica-como-experto',
+      validate: validateHref,
     },
   ],
 }

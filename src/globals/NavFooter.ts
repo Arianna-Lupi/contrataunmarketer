@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { validateHref } from '../lib/fieldValidators'
 
 export const NavFooter: GlobalConfig = {
   slug: 'nav-footer',
@@ -21,7 +22,7 @@ export const NavFooter: GlobalConfig = {
       type: 'array',
       fields: [
         { name: 'label', type: 'text' },
-        { name: 'href', type: 'text' },
+        { name: 'href', type: 'text', validate: validateHref },
       ],
     },
     {
@@ -34,6 +35,7 @@ export const NavFooter: GlobalConfig = {
       type: 'text',
       // Ruta placeholder de Fase 4 (aplicación de especialistas) — per CONTEXT.md Deferred.
       defaultValue: '/aplica-como-experto',
+      validate: validateHref,
     },
     {
       name: 'ctaPrimaryLabel',
@@ -45,13 +47,14 @@ export const NavFooter: GlobalConfig = {
       type: 'text',
       // Ruta placeholder de Fase 3 (formulario de prospección) — per CONTEXT.md Deferred.
       defaultValue: '/contratar',
+      validate: validateHref,
     },
     {
       name: 'footerNavLinks',
       type: 'array',
       fields: [
         { name: 'label', type: 'text' },
-        { name: 'href', type: 'text' },
+        { name: 'href', type: 'text', validate: validateHref },
       ],
     },
     {

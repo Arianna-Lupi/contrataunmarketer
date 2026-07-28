@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { validateHref } from '../lib/fieldValidators'
 
 export const Hero: GlobalConfig = {
   slug: 'hero',
@@ -30,6 +31,7 @@ export const Hero: GlobalConfig = {
       name: 'ctaPrimaryHref',
       type: 'text',
       defaultValue: '/contratar',
+      validate: validateHref,
     },
     {
       name: 'ctaSecondaryLabel',
@@ -39,6 +41,7 @@ export const Hero: GlobalConfig = {
       name: 'ctaSecondaryHref',
       type: 'text',
       defaultValue: '#como-funciona',
+      validate: validateHref,
     },
     {
       name: 'guarantees',

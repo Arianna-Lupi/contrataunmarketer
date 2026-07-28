@@ -16,6 +16,7 @@ export const Especialidades: CollectionConfig = {
       name: 'order',
       type: 'number',
       required: true,
+      unique: true,
     },
     {
       name: 'name',
