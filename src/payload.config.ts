@@ -8,14 +8,8 @@ import sharp from 'sharp'
 import { Users } from './collections/Users'
 import { Especialidades } from './collections/Especialidades'
 import { Testimonios } from './collections/Testimonios'
+import { Pages } from './collections/Pages'
 import { NavFooter } from './globals/NavFooter'
-import { Hero } from './globals/Hero'
-import { StatsBand } from './globals/StatsBand'
-import { EspecialidadesSection } from './globals/EspecialidadesSection'
-import { Proceso } from './globals/Proceso'
-import { TestimoniosSection } from './globals/TestimoniosSection'
-import { Comparacion } from './globals/Comparacion'
-import { CtaFinal } from './globals/CtaFinal'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -27,17 +21,8 @@ if (!process.env.PAYLOAD_SECRET) {
 }
 
 export default buildConfig({
-  collections: [Users, Especialidades, Testimonios],
-  globals: [
-    NavFooter,
-    Hero,
-    StatsBand,
-    EspecialidadesSection,
-    Proceso,
-    TestimoniosSection,
-    Comparacion,
-    CtaFinal,
-  ],
+  collections: [Users, Especialidades, Testimonios, Pages],
+  globals: [NavFooter],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,
   sharp,
