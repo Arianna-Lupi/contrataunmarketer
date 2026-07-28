@@ -71,7 +71,12 @@ Plans:
   3. El usuario ve una confirmación visual clara tras enviar el formulario, sin depender de las preguntas finales de ClickUp (pendientes).
   4. El modelo de datos del formulario está estructurado para poder agregar campos nuevos fácilmente cuando lleguen las preguntas reales de ClickUp, sin rehacer la colección.
 
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+
+- [ ] 03-01-PLAN.md — Collection `leads` + página /contratar (Server Action + confirmación inline) + validación/anti-spam humanizados (tracer + endurecimiento)
+
 **UI hint**: yes
 
 ### Phase 4: Especialistas y Aplica como Experto
@@ -97,7 +102,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Fundación Técnica y Deploy en Hostinger | 0/2 (parcial) | Blocked — falta DATABASE_URI real de Neon y login a hPanel de Hostinger | - |
 | 2. Landing Page A · Cobalto | 4/4 | In Progress|  |
-| 3. Formulario de Prospección | 0/TBD | Not started | - |
+| 3. Formulario de Prospección | 0/1 | Not started | - |
 | 4. Especialistas y Aplica como Experto | 0/TBD | Not started | - |
 
 ---
