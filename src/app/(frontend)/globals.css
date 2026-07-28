@@ -10,6 +10,8 @@
   --line: #E5E7E4;
   --line-soft: #EFF0EE;
   --error: #C4302B;
+  --success: #1F8A57;
+  --success-wash: #E9F5EF;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -345,6 +347,22 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
 .lead-success { text-align: center; padding: 24px 0; }
 .lead-success h2 { font-size: 28px; font-weight: 700; margin-bottom: 14px; }
 .lead-success p { font-size: 15px; color: var(--muted); max-width: 460px; margin: 0 auto; line-height: 1.7; }
+
+/* ── ESPECIALISTAS (Fase 4) ── */
+.especialistas-grupo { margin-bottom: 56px; }
+.especialistas-grupo:last-child { margin-bottom: 0; }
+.especialistas-grupo-title { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+.especialistas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.especialista-card { background: var(--white); border: 1px solid var(--line-soft); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: border-color 0.2s, transform 0.2s; }
+.especialista-card:hover { border-color: var(--cobalt); transform: translateY(-3px); }
+.especialista-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--cobalt-wash); color: var(--cobalt); display: flex; align-items: center; justify-content: center; font-family: var(--font-sora), sans-serif; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+.especialista-name { font-size: 17px; font-weight: 600; }
+.especialista-bio { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.especialista-badge { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 6px; }
+.badge-disponible { color: var(--success); background: var(--success-wash); }
+.badge-ocupado { color: var(--muted); background: var(--line-soft); }
+.especialista-card .tags-wrap { margin-top: 0; }
+.especialistas-empty { font-size: 15px; color: var(--muted); }
 
 /* ══════════════ RESPONSIVE ══════════════ */
 
