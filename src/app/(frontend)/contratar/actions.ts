@@ -6,6 +6,7 @@ import type { RequiredDataFromCollectionSlug } from 'payload'
 import {
   validateRequiredText,
   validateEmailFormat,
+  validateEspecialidadId,
   isHoneypotFilled,
   isSubmittedTooFast,
 } from '@/lib/fieldValidators'
@@ -64,12 +65,11 @@ export async function submitLeadAction(
   if (contactNameError) errors.contactName = contactNameError
   const contactEmailError = validateEmailFormat(contactEmail)
   if (contactEmailError) errors.contactEmail = contactEmailError
-  const especialidadError = validateRequiredText(especialidad, 'La especialidad buscada')
-  if (especialidadError) {
-    errors.especialidad = especialidadError
-  } else if (!Number.isInteger(Number(especialidad))) {
-    errors.especialidad = 'La especialidad buscada es un campo obligatorio.'
-  }
+  const { error: especialidadError, id: especialidadId } = validateEspecialidadId(
+    especialidad,
+    'La especialidad buscada',
+  )
+  if (especialidadError) errors.especialidad = especialidadError
   const descripcionNecesidadError = validateRequiredText(
     descripcionNecesidad,
     'La descripción de la necesidad',
@@ -79,8 +79,6 @@ export async function submitLeadAction(
   if (Object.keys(errors).length > 0) {
     return { status: 'error', errors }
   }
-
-  const especialidadId = Number(especialidad)
 
   const data: RequiredDataFromCollectionSlug<'leads'> = {
     companyName,

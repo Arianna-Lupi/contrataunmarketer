@@ -31,6 +31,25 @@ export function isHoneypotFilled(value: FormDataEntryValue | null): boolean {
   return typeof value === 'string' && value.trim().length > 0
 }
 
+/**
+ * WR-03: chequeo de "especialidad es un id numérico válido" que estaba
+ * duplicado verbatim (salvo el label del mensaje de error) entre
+ * `/contratar/actions.ts` y `/aplica-como-experto/actions.ts`. `label` se usa
+ * únicamente para el mensaje de error, igual que en `validateRequiredText`.
+ */
+export function validateEspecialidadId(
+  value: string,
+  label: string,
+): { error: string | null; id: number } {
+  const requiredError = validateRequiredText(value, label)
+  if (requiredError) return { error: requiredError, id: NaN }
+  const id = Number(value)
+  if (!Number.isInteger(id)) {
+    return { error: `${label} es un campo obligatorio.`, id: NaN }
+  }
+  return { error: null, id }
+}
+
 export function isSubmittedTooFast(renderedAtMs: number, minMs = 2000): boolean {
   return Number.isFinite(renderedAtMs) && Date.now() - renderedAtMs < minMs
 }

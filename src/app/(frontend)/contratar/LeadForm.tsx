@@ -2,6 +2,7 @@
 
 import { useActionState, useRef } from 'react'
 
+import { HoneypotField } from '@/components/HoneypotField'
 import { PRESUPUESTO_OPTIONS } from '@/lib/leadOptions'
 
 import { initialLeadFormState, submitLeadAction } from './actions'
@@ -26,11 +27,7 @@ export function LeadForm({ especialidades }: { especialidades: Especialidad[] })
 
   return (
     <form action={formAction} className="lead-form">
-      <div className="form-honeypot" aria-hidden="true">
-        <label htmlFor="website-hp">No completar este campo</label>
-        <input id="website-hp" type="text" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
-      <input type="hidden" name="renderedAt" value={renderedAtRef.current} />
+      <HoneypotField renderedAt={renderedAtRef.current} />
 
       <div className="form-row">
         <div className="form-group">

@@ -7,6 +7,7 @@ import {
   validateRequiredText,
   validateEmailFormat,
   validateUrlFormat,
+  validateEspecialidadId,
   isHoneypotFilled,
   isSubmittedTooFast,
 } from '@/lib/fieldValidators'
@@ -50,12 +51,11 @@ export async function submitAplicacionAction(
   const errors: Record<string, string> = {}
   const nombreError = validateRequiredText(nombre, 'El nombre')
   if (nombreError) errors.nombre = nombreError
-  const especialidadError = validateRequiredText(especialidad, 'La especialidad')
-  if (especialidadError) {
-    errors.especialidad = especialidadError
-  } else if (!Number.isInteger(Number(especialidad))) {
-    errors.especialidad = 'La especialidad es un campo obligatorio.'
-  }
+  const { error: especialidadError, id: especialidadId } = validateEspecialidadId(
+    especialidad,
+    'La especialidad',
+  )
+  if (especialidadError) errors.especialidad = especialidadError
   const emailError = validateEmailFormat(email)
   if (emailError) errors.email = emailError
   const portfolioUrlError = validateUrlFormat(portfolioUrl)
@@ -67,7 +67,7 @@ export async function submitAplicacionAction(
 
   const data: RequiredDataFromCollectionSlug<'aplicaciones-especialista'> = {
     nombre,
-    especialidad: Number(especialidad),
+    especialidad: especialidadId,
     email,
     portfolioUrl,
     // Hardcodeado server-side, nunca leído de formData — un cliente no puede

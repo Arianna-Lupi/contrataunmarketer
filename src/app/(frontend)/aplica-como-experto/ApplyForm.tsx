@@ -2,6 +2,8 @@
 
 import { useActionState, useRef } from 'react'
 
+import { HoneypotField } from '@/components/HoneypotField'
+
 import { initialAplicacionFormState, submitAplicacionAction } from './actions'
 
 type Especialidad = { id: string; name: string }
@@ -27,11 +29,7 @@ export function ApplyForm({ especialidades }: { especialidades: Especialidad[] }
 
   return (
     <form action={formAction} className="lead-form">
-      <div className="form-honeypot" aria-hidden="true">
-        <label htmlFor="website-hp">No completar este campo</label>
-        <input id="website-hp" type="text" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
-      <input type="hidden" name="renderedAt" value={renderedAtRef.current} />
+      <HoneypotField renderedAt={renderedAtRef.current} />
 
       <div className="form-group">
         <label className="form-label" htmlFor="nombre">
