@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContrataUnMarketer — Dirección A · Cobalto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E1116;
+    --muted: #5C6470;
+    --faint: #9AA1AB;
+    --bg: #FBFBFA;
+    --white: #FFFFFF;
+    --cobalt: #2342E8;
+    --cobalt-dark: #1B33BA;
+    --cobalt-wash: #EEF1FE;
+    --line: #E5E7E4;
+    --line-soft: #EFF0EE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Sora', sans-serif; letter-spacing: -0.02em; }
+
+  .shell { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(251,251,250,0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 48px;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+    color: var(--ink); text-decoration: none;
+  }
+  .logo span { color: var(--cobalt); }
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { display: flex; align-items: center; gap: 12px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px; font-weight: 600;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .btn-solid { background: var(--cobalt); color: #fff; }
+  .btn-solid:hover { background: var(--cobalt-dark); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-lg { padding: 15px 32px; font-size: 15px; }
+
+  /* ── HERO ── */
+  .hero { border-bottom: 1px solid var(--line-soft); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 80px;
+    padding: 110px 0 96px;
+    align-items: end;
+  }
+  .kicker {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--cobalt);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 28px;
+  }
+  .kicker::before { content: ''; width: 28px; height: 1px; background: var(--cobalt); }
+  .hero h1 {
+    font-size: 72px; font-weight: 700; line-height: 1.04;
+    letter-spacing: -0.035em;
+    margin-bottom: 28px;
+  }
+  .hero h1 em { font-style: normal; color: var(--cobalt); }
+  .hero-sub {
+    font-size: 18px; font-weight: 400; color: var(--muted);
+    max-width: 520px; line-height: 1.7; margin-bottom: 40px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .hero-aside {
+    border-left: 1px solid var(--line);
+    padding-left: 36px;
+    display: flex; flex-direction: column; gap: 26px;
+    padding-bottom: 6px;
+  }
+  .aside-item h5 {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px; font-weight: 600; margin-bottom: 4px;
+  }
+  .aside-item p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .aside-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px; font-weight: 700; color: var(--cobalt);
+    letter-spacing: 0.1em; margin-bottom: 8px; display: block;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .stat {
+    padding: 44px 36px;
+    border-right: 1px solid var(--line-soft);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 46px; font-weight: 700; letter-spacing: -0.04em;
+    line-height: 1; margin-bottom: 10px;
+  }
+  .stat-num sup { font-size: 24px; color: var(--cobalt); font-weight: 700; }
+  .stat-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+  /* ── SECTION SCAFFOLD ── */
+  .section { padding: 110px 0; }
+  .section-head {
+    display: grid; grid-template-columns: 220px 1fr; gap: 60px;
+    margin-bottom: 64px;
+  }
+  .section-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--faint);
+    padding-top: 8px;
+  }
+  .section-label b { color: var(--cobalt); font-weight: 700; margin-right: 8px; }
+  .section-title {
+    font-size: 40px; font-weight: 700; line-height: 1.12;
+    letter-spacing: -0.03em; margin-bottom: 18px;
+  }
+  .section-sub { font-size: 16px; color: var(--muted); max-width: 540px; line-height: 1.7; }
+
+  /* ── ESPECIALIDADES ── */
+  .roles {
+    border-top: 1px solid var(--line);
+  }
+  .role-row {
+    display: grid;
+    grid-template-columns: 70px 260px 1fr auto;
+    gap: 32px; align-items: center;
+    padding: 26px 12px;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s;
+  }
+  .role-row:hover { background: var(--white); }
+  .role-idx {
+    font-family: 'Sora', sans-serif;
+    font-size: 13px; font-weight: 600; color: var(--faint);
+  }
+  .role-row:hover .role-idx { color: var(--cobalt); }
+  .role-name {
+    font-family: 'Sora', sans-serif;
+    font-size: 19px; font-weight: 600; letter-spacing: -0.02em;
+  }
+  .role-desc { font-size: 14px; color: var(--muted); }
+  .role-arrow {
+    font-family: 'Sora', sans-serif;
+    color: var(--faint); font-size: 16px;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .role-row:hover .role-arrow { color: var(--cobalt); transform: translateX(4px); }
+
+  .tags-wrap { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    font-size: 13px; font-weight: 500;
+    background: transparent; border: 1px solid var(--line);
+    color: var(--muted); padding: 6px 16px; border-radius: 99px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+  /* ── PROCESO ── */
+  .process-band { background: var(--white); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; top: 5px; left: 0; right: 0;
+    height: 1px; background: var(--line);
+  }
+  .step { position: relative; padding-top: 36px; }
+  .step::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--cobalt);
+  }
+  .step-time {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--cobalt); margin-bottom: 14px;
+  }
+  .step h4 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+  .step p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ── TESTIMONIOS ── */
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testi {
+    background: var(--white);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    padding: 36px 32px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .testi:hover { border-color: var(--cobalt); transform: translateY(-3px); }
+  .testi-result {
+    display: inline-block; align-self: flex-start;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cobalt); background: var(--cobalt-wash);
+    padding: 5px 12px; border-radius: 6px; margin-bottom: 18px;
+  }
+  .testi-text { font-size: 15px; line-height: 1.7; color: var(--ink); }
+  .testi-author { display: flex; align-items: center; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line-soft); }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--ink); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 14px; font-weight: 700; }
+  .author-role { font-size: 12.5px; color: var(--faint); }
+
+  /* ── COMPARE ── */
+  .compare-wrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--white); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    padding: 18px 24px; text-align: left;
+    font-family: 'Sora', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--faint);
+    border-bottom: 1px solid var(--line);
+  }
+  thead th:nth-child(2) { color: var(--cobalt); }
+  td { padding: 16px 24px; font-size: 14.5px; color: var(--muted); border-bottom: 1px solid var(--line-soft); }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { color: var(--ink); font-weight: 600; }
+  td:nth-child(2) { color: var(--ink); font-weight: 600; background: var(--cobalt-wash); }
+  .check { color: var(--cobalt); font-weight: 700; margin-right: 6px; }
+  .cross { color: var(--faint); }
+
+  /* ── CTA ── */
+  .cta {
+    background: var(--ink);
+    padding: 130px 48px;
+    text-align: center;
+  }
+  .cta h2 {
+    font-size: 56px; font-weight: 700; color: #fff;
+    letter-spacing: -0.035em; line-height: 1.08;
+    margin-bottom: 22px;
+  }
+  .cta h2 em { font-style: normal; color: #7B90FF; }
+  .cta p {
+    font-size: 17px; color: rgba(255,255,255,0.55);
+    max-width: 460px; margin: 0 auto 44px; line-height: 1.7;
+  }
+  .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: var(--ink); }
+  .btn-white:hover { background: #E9EBF5; }
+  .btn-dark-ghost { background: transparent; color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.22); }
+  .btn-dark-ghost:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 30px 48px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  footer .logo { color: rgba(255,255,255,0.5); font-size: 14px; }
+  footer .logo span { color: #7B90FF; }
+  .footer-nav { display: flex; gap: 28px; }
+  .footer-nav a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; }
+  .footer-nav a:hover { color: rgba(255,255,255,0.75); }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body data-screen-label="Dirección A — Cobalto">
+
+<div class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">contrata<span>unmarketer</span></a>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Aplica como experto</a>
+      <a href="#" class="btn btn-solid">Contratar ahora</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="shell">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Top 1% del talento de LATAM</div>
+        <h1>Talento validado en marketing, código <em>e IA.</em></h1>
+        <p class="hero-sub">Especialistas en SEO, paid media, desarrollo y automatización con IA. Sin meses de búsqueda, sin malas contrataciones. Listos en 48 horas.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-solid btn-lg">Buscar mi especialista →</a>
+          <a href="#como-funciona" class="btn btn-ghost btn-lg">Ver cómo funciona</a>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <div class="aside-item">
+          <span class="aside-num">01</span>
+          <h5>Solo pagas si contratas</h5>
+          <p>Conocer candidatos no cuesta nada.</p>
+        </div>
+        <div class="aside-item">
+          <span class="aside-num">02</span>
+          <h5>Prueba de 2 semanas</h5>
+          <p>Trabaja con tu especialista sin riesgo.</p>
+        </div>
+        <div class="aside-item">
+          <span class="aside-num">03</span>
+          <h5>Rematch sin costo</h5>
+          <p>Si no es la persona, buscamos otra.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">500<sup>+</sup></div>
+      <div class="stat-label">Especialistas validados</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">48<sup>h</sup></div>
+      <div class="stat-label">Tiempo promedio de match</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">95<sup>%</sup></div>
+      <div class="stat-label">Tasa de contratación</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">60<sup>%</sup></div>
+      <div class="stat-label">Ahorro vs. contratar en EE.UU.</div>
+    </div>
+  </div>
+</div>
+
+<section id="especialidades">
+  <div class="shell section">
+    <div class="section-head">
+      <div class="section-label"><b>01</b>Especialidades</div>
+      <div>
+        <h2 class="section-title">El experto que necesitas,<br>cuando lo necesitas.</h2>
+        <p class="section-sub">Desde SEO y pauta pagada hasta desarrollo e inteligencia artificial. Cada especialista pasa por una validación rigurosa antes de entrar a la base.</p>
+      </div>
+    </div>
+
+    <div class="roles">
+      <div class="role-row">
+        <span class="role-idx">01</span>
+        <span class="role-name">SEO</span>
+        <span class="role-desc">Posicionamiento orgánico, técnico y de contenido</span>
+        <span class="role-arrow">→</span>
+      </div>
+      <div class="role-row">
+        <span class="role-idx">02</span>
+        <span class="role-name">Paid Media</span>
+        <span class="role-desc">Google Ads, Meta Ads y LinkedIn orientados a ROI real</span>
+        <span class="role-arrow">→</span>
+      </div>
+      <div class="role-row">
+        <span class="role-idx">03</span>
+        <span class="role-name">Desarrollo Web</span>
+        <span class="role-desc">Frontend, backend y full-stack con foco en performance</span>
+        <span class="role-arrow">→</span>
+      </div>
+      <div class="role-row">
+        <span class="role-idx">04</span>
+        <span class="role-name">Automatización e IA</span>
+        <span class="role-desc">Agentes, workflows y sistemas con inteligencia artificial</span>
+        <span class="role-arrow">→</span>
+      </div>
+      <div class="role-row">
+        <span class="role-idx">05</span>
+        <span class="role-name">Contenido</span>
+        <span class="role-desc">Redactores, estrategas y creadores de contenido SEO</span>
+        <span class="role-arrow">→</span>
+      </div>
+      <div class="role-row">
+        <span class="role-idx">06</span>
+        <span class="role-name">Analytics</span>
+        <span class="role-desc">Especialistas en GA4, Looker Studio y Power BI</span>
+        <span class="role-arrow">→</span>
+      </div>
+      <div class="role-row">
+        <span class="role-idx">07</span>
+        <span class="role-name">Growth Marketing</span>
+        <span class="role-desc">Experimentación, adquisición y optimización de funnels</span>
+        <span class="role-arrow">→</span>
+      </div>
+      <div class="role-row">
+        <span class="role-idx">08</span>
+        <span class="role-name">E-commerce</span>
+        <span class="role-desc">Shopify, WooCommerce y marketplaces como Amazon</span>
+        <span class="role-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="tags-wrap">
+      <span class="tag">Email marketing</span>
+      <span class="tag">CRO</span>
+      <span class="tag">Programmatic SEO</span>
+      <span class="tag">Social media</span>
+      <span class="tag">Product marketing</span>
+      <span class="tag">UX writing</span>
+      <span class="tag">WordPress</span>
+      <span class="tag">Webflow</span>
+      <span class="tag">Shopify SEO</span>
+      <span class="tag">Marketing automation</span>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" class="process-band">
+  <div class="shell section">
+    <div class="section-head">
+      <div class="section-label"><b>02</b>Proceso</div>
+      <div>
+        <h2 class="section-title">De la búsqueda al resultado<br>en menos de una semana.</h2>
+        <p class="section-sub">Sin filtrar 200 CVs. Sin entrevistas interminables. Sin riesgo.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-time">Hoy</div>
+        <h4>Cuéntanos qué necesitas</h4>
+        <p>Llenas un formulario de 5 minutos. Un especialista te contacta en menos de 24 horas para afinar el perfil.</p>
+      </div>
+      <div class="step">
+        <div class="step-time">En 48 horas</div>
+        <h4>Conoces a tu especialista</h4>
+        <p>Te presentamos hasta 3 candidatos validados que hacen match exacto. Sin candidatos aleatorios.</p>
+      </div>
+      <div class="step">
+        <div class="step-time">Esta semana</div>
+        <h4>Arrancan los resultados</h4>
+        <p>Prueba de 2 semanas sin riesgo. Si no estás satisfecho, hacemos un rematch sin costo.</p>
+      </div>
+      <div class="step">
+        <div class="step-time">Este mes</div>
+        <h4>Escala cuando quieras</h4>
+        <p>Agrega más especialistas, cambia de perfil o pausa. Tú controlas el equipo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="shell section">
+    <div class="section-head">
+      <div class="section-label"><b>03</b>Resultados</div>
+      <div>
+        <h2 class="section-title">Lo que dicen quienes<br>ya contrataron.</h2>
+        <p class="section-sub">Empresas de toda LATAM y EE.UU. que dejaron de perder tiempo buscando talento.</p>
+      </div>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi">
+        <div>
+          <span class="testi-result">Resultados en 30 días</span>
+          <p class="testi-text">"Encontramos un especialista SEO en 3 días. En 30 días ya teníamos resultados visibles en posicionamiento orgánico. El proceso de validación es serio."</p>
+        </div>
+        <div class="testi-author">
+          <div class="avatar">MR</div>
+          <div>
+            <div class="author-name">María Rodríguez</div>
+            <div class="author-role">CMO · Agencia digital, México</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div>
+          <span class="testi-result">60% de ahorro</span>
+          <p class="testi-text">"Ahorramos más del 60% comparado con contratar localmente, con la misma calidad o mejor. No volvemos al modelo tradicional de reclutamiento."</p>
+        </div>
+        <div class="testi-author">
+          <div class="avatar">JL</div>
+          <div>
+            <div class="author-name">Jorge Leal</div>
+            <div class="author-role">CEO · SaaS B2B, Miami</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div>
+          <span class="testi-result">Match perfecto</span>
+          <p class="testi-text">"El primer candidato que nos presentaron era exactamente lo que buscábamos. Lo que normalmente nos tomaría 3 meses, tardó 4 días."</p>
+        </div>
+        <div class="testi-author">
+          <div class="avatar">AP</div>
+          <div>
+            <div class="author-name">Andrea Pérez</div>
+            <div class="author-role">Directora de Marketing · E-commerce</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell section" style="padding-top: 0;">
+    <div class="section-head">
+      <div class="section-label"><b>04</b>Comparación</div>
+      <div>
+        <h2 class="section-title">Por qué somos diferentes.</h2>
+        <p class="section-sub">No somos una bolsa de trabajo ni una agencia tradicional. Somos un sistema de matching con una base de talento ya validada.</p>
+      </div>
+    </div>
+
+    <div class="compare-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Contrataunmarketer</th>
+            <th>Freelancer sin filtro</th>
+            <th>Agencia tradicional</th>
+            <th>Contratación interna</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tiempo para arrancar</td>
+            <td><span class="check">✓</span>3–5 días</td>
+            <td>2–3 semanas</td>
+            <td>2–3 semanas</td>
+            <td>1–3 meses</td>
+          </tr>
+          <tr>
+            <td>Candidatos validados</td>
+            <td><span class="check">✓</span>Sí, top 1%</td>
+            <td><span class="cross">—</span> Sin validar</td>
+            <td>Parcialmente</td>
+            <td><span class="cross">—</span> Tú validas</td>
+          </tr>
+          <tr>
+            <td>Costo relativo</td>
+            <td><span class="check">✓</span>$$</td>
+            <td>$</td>
+            <td>$$$$</td>
+            <td>$$$$</td>
+          </tr>
+          <tr>
+            <td>Riesgo de mala contratación</td>
+            <td><span class="check">✓</span>Mínimo</td>
+            <td>Alto</td>
+            <td>Medio</td>
+            <td>Alto</td>
+          </tr>
+          <tr>
+            <td>Rematch gratuito</td>
+            <td><span class="check">✓</span>Siempre</td>
+            <td><span class="cross">—</span> No</td>
+            <td><span class="cross">—</span> No</td>
+            <td><span class="cross">—</span> No</td>
+          </tr>
+          <tr>
+            <td>Solo pagas si contratas</td>
+            <td><span class="check">✓</span>Sí</td>
+            <td><span class="cross">—</span> No</td>
+            <td><span class="cross">—</span> No</td>
+            <td><span class="cross">—</span> No</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>¿Listo para contratar<br><em>sin riesgos?</em></h2>
+  <p>Cuéntanos qué necesitas y te presentamos candidatos en 48 horas. Solo pagas si contratas.</p>
+  <div class="cta-group">
+    <a href="#" class="btn btn-white btn-lg">Buscar mi especialista →</a>
+    <a href="#" class="btn btn-dark-ghost btn-lg">Aplica como experto</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="logo">contrata<span>unmarketer</span></a>
+    <nav class="footer-nav">
+      <a href="#">Cómo funciona</a>
+      <a href="#">Especialidades</a>
+      <a href="#">Para freelancers</a>
+      <a href="#">Blog</a>
+    </nav>
+    <p>© 2026 contrataunmarketer.com · Talento de LATAM para el mundo</p>
+  </div>
+</footer>
+
+</body>
+</html>
