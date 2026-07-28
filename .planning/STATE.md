@@ -5,15 +5,15 @@ milestone_name: milestone
 current_phase: 4
 current_phase_name: Especialistas y Aplica como Experto
 status: in_progress
-stopped_at: Fase 3 completa — migración leads aplicada contra Neon real, code review con 1 blocker de seguridad (Leads sin access control) corregido y verificado. Arrancando Fase 4.
-last_updated: "2026-07-28T16:45:00.000Z"
+stopped_at: Las 4 fases de la v1 están completas en código y verificadas contra Neon real. Solo quedan 2 pendientes puntuales, ninguno bloqueante de código — correr `npm run seed` (link de footer) y el deploy real a Hostinger (Fase 1, checkpoint humano).
+last_updated: "2026-07-28T19:15:00.000Z"
 last_activity: 2026-07-28
-last_activity_desc: Fase 3 (Formulario de Prospección) completa y verificada — migración leads aplicada, code review corregido (access control agregado, guards de anti-spam endurecidos)
+last_activity_desc: Fase 4 (Especialistas y Aplica como Experto) completa — migraciones aplicadas, code review encontró y corrigió un segundo blocker de seguridad (create público en REST para Leads/AplicacionesEspecialista), verificación sin gaps de código
 progress:
   total_phases: 4
-  completed_phases: 3
-  total_plans: 8
-  completed_plans: 7
+  completed_phases: 4
+  total_plans: 9
+  completed_plans: 9
 ---
 
 # Project State
@@ -27,12 +27,12 @@ See: .planning/PROJECT.md (updated 2026-07-27)
 
 ## Current Position
 
-Phase: 4 of 4 (Especialistas y Aplica como Experto)
-Plan: pendiente de discuss/plan
-Status: In progress — Fases 1, 2 y 3 verificadas contra Neon real. Fase 1 solo tiene pendiente el deploy real a Hostinger (hPanel, checkpoint humano). Core value del proyecto (landing → form → lead capturado) ya funciona de punta a punta contra la DB real.
-Last activity: 2026-07-28 — Fase 3 completa: migración leads aplicada, code review corregido (Leads tenía acceso público sin restricciones vía REST — cerrado con `access` control explícito, sin romper el flujo de creación desde el form público)
+Phase: 4 of 4 (Especialistas y Aplica como Experto) — ÚLTIMA FASE, completa
+Plan: 04-01 y 04-02 completos y verificados
+Status: Las 21 requisitos v1 están cubiertos y las 4 fases completas en código, contra Neon real. Solo quedan 2 pendientes puntuales sin relación con calidad de código: (1) `npm run seed` para poblar el link "Especialistas" del footer, (2) deploy real a Hostinger (Fase 1, checkpoint humano de hPanel). El core value (landing → form → lead capturado) y el pivot de especialistas (MarketerHire-style) funcionan de punta a punta contra la DB real.
+Last activity: 2026-07-28 — Fase 4 completa: Collections Especialistas/Media/AplicacionesEspecialista, páginas /especialistas y /aplica-como-experto, migraciones aplicadas, code review encontró y corrigió un segundo blocker de seguridad real
 
-Progress: [████████░░] 85%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -93,16 +93,20 @@ None yet.
 - Fase 2 — corregida jerarquía de encabezados (H1→H5 y H2→H4 rotos por el HTML de referencia original; ahora H1→H2→H3 sin saltos, mismo estilo visual vía CSS).
 - Fase 2 — Global NavFooter renombrado a label "Navbar y Footer" en el admin para que sea obvio dónde editar la navegación (antes decía "Nav Footer" genérico).
 - Fase 3 — flujo landing → form → lead capturado (core value de la v1) implementado y verificado contra Neon real: Collection `Leads`, página `/contratar` con Server Action, confirmación inline, validación server-side humanizada en español, honeypot + guardia de tiempo reales.
-- Fase 3 — code review encontró y corrigió un blocker de seguridad real: `Leads.ts` no tenía `access` control, dejando PII de terceros (nombre, email, teléfono, descripción de necesidad) pública vía `GET /api/leads`, y permitiendo `POST`/`PATCH`/`DELETE` arbitrarios que se saltaban el honeypot/guardia de tiempo/status hardcodeado. Se agregó `access: { create: () => true, read/update/delete: solo autenticado }` — `create` queda público a propósito porque el Server Action usa la Local API (que bypassea `access` por diseño), así que el flujo del formulario público no se rompió; solo se cerró el acceso directo vía REST/GraphQL.
+- Fase 3 — code review encontró y corrigió un blocker de seguridad real: `Leads.ts` no tenía `access` control, dejando PII de terceros (nombre, email, teléfono, descripción de necesidad) pública vía `GET /api/leads`, y permitiendo `POST`/`PATCH`/`DELETE` arbitrarios que se saltaban el honeypot/guardia de tiempo/status hardcodeado. Se agregó `access: { create: () => true, read/update/delete: solo autenticado }` — corrección posterior en Fase 4 (ver abajo): ese `create: () => true` en sí mismo resultó ser un segundo bug, ya cerrado.
 - Fase 3 — warnings también corregidos: guardia de tiempo anti-spam era evadible omitiendo el campo `renderedAt` (ahora un valor ausente/no numérico se rechaza como sospechoso), `catch{}` descartaba la excepción real (ahora loguea el error sin loguear PII), cast sin validar de `presupuestoEstimado` (ahora se valida contra el enum real antes de asignar), y `PRESUPUESTO_OPTIONS` duplicado entre Collection y componente (unificado en `src/lib/leadOptions.ts`).
+- Fase 4 — Collections `especialistas`/`media` (read público, write solo autenticado) y `aplicaciones-especialista` (mismo patrón que Leads), páginas `/especialistas` (agrupada por especialidad, con fallback "Otros" para especialistas huérfanos) y `/aplica-como-experto` (mismo patrón de form/Server Action que `/contratar`, reutilizando validadores de Fase 3). Migraciones aplicadas contra Neon real por Juan.
+- Fase 4 — code review encontró un **segundo blocker de seguridad relacionado con el de Fase 3, más sutil**: `access.create: () => true` en `Leads` y `AplicacionesEspecialista` dejaba el `POST /api/leads` y `POST /api/aplicaciones-especialista` públicos vía REST/GraphQL, saltándose por completo el honeypot/guardia de tiempo (que solo viven en el Server Action, no en Payload) y permitiendo inyectar un `status` arbitrario (ej. `"aceptada"`) directo, contaminando la cola de revisión de Ari. Se corrigió a `create: () => false` en ambas Collections — verificado explícitamente que el flujo público de `/contratar` y `/aplica-como-experto` sigue funcionando igual, porque la Local API que usan los Server Actions bypassea `access` por defecto (`overrideAccess: true`), así que nunca dependió de que `create` fuera público. **Lección para futuras Collections con formularios públicos: `create: () => false` es lo correcto, no `() => true` — el Local API ya cubre el caso de uso legítimo.**
+- Fase 4 — warnings también corregidos: especialistas con especialidad huérfana ya no desaparecen silenciosamente (grupo "Otros"), `portfolioUrl` ahora valida también a nivel de campo de Payload (no solo en el Server Action), y se extrajo `validateEspecialidadId` + `<HoneypotField />` compartidos entre `/contratar` y `/aplica-como-experto` para eliminar duplicación.
 
 ## Deferred Verification
 
-| Phase | State | Resume |
-|-------|-------|--------|
-| 1 | verification_deferred_human | /gsd-verify-work 1 (solo falta el deploy real a Hostinger — el resto ya está verificado) |
+Ninguna fase queda con verificación diferida por falta de código o migración — las 4 están completas y con código verificado. Los únicos 2 pendientes son puramente operativos:
 
-Fase 2 se retiró de esta tabla: quedó verificada de verdad (DB real, admin confirmado por Juan, bugs de heading/label corregidos).
+| Item | Comando/Acción | Bloqueante |
+|------|-----------------|------------|
+| Seed no corrido tras Fase 4 (link "Especialistas" en footer) | `npm run seed` | No — cosmético, resto del sitio funciona |
+| Deploy real a Hostinger (Fase 1) | Seguir runbook de `DEPLOY.md`, login real a hPanel | Sí, para tener el sitio público — checkpoint humano por diseño desde la Fase 1 |
 
 ## Deferred Items
 
@@ -114,6 +118,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-28T16:45:00.000Z
-Stopped at: Fase 3 completa (código + migración real + code review corregido). Arrancando discuss/plan de Fase 4 (Especialistas y Aplica como Experto).
-Resume file: .planning/phases/03-formulario-de-prospecci-n/03-01-SUMMARY.md
+Last session: 2026-07-28T19:15:00.000Z
+Stopped at: Las 4 fases de la v1 completas en código y verificadas contra Neon real. 21/21 requisitos cubiertos. Pendiente correr /gsd-audit-milestone → /gsd-complete-milestone → /gsd-cleanup para cerrar formalmente el milestone v1.0.
+Resume file: .planning/phases/04-especialistas-y-aplica-como-experto/04-VERIFICATION.md
