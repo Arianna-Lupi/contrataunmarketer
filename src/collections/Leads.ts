@@ -7,6 +7,26 @@ import type { CollectionConfig } from 'payload'
 // existentes (FORM-04).
 export const Leads: CollectionConfig = {
   slug: 'leads',
+  // CR-01: sin este bloque, Payload defaultea a acceso público (`() => true`)
+  // para create/read/update/delete vía el API REST/GraphQL, filtrando el PII
+  // de todos los leads y permitiendo escritura/borrado arbitrarios saltándose
+  // por completo las protecciones de `actions.ts` (honeypot, guard de tiempo,
+  // status hardcodeado).
+  //
+  // `create` permanece público a propósito: el Server Action
+  // `submitLeadAction` (src/app/(frontend)/contratar/actions.ts) crea leads
+  // para visitantes anónimos vía la Local API de Payload, y la Local API
+  // bypassea `access` por defecto (`overrideAccess: true` salvo que se pase
+  // `overrideAccess: false` explícitamente, cosa que `actions.ts` no hace).
+  // Por lo tanto este `create: () => true` solo cierra el `POST /api/leads`
+  // público del REST/GraphQL; el flujo de creación desde el formulario sigue
+  // funcionando sin cambios.
+  access: {
+    create: () => true,
+    read: ({ req }) => Boolean(req.user),
+    update: ({ req }) => Boolean(req.user),
+    delete: ({ req }) => Boolean(req.user),
+  },
   admin: {
     useAsTitle: 'companyName',
     defaultColumns: ['companyName', 'contactName', 'especialidad', 'status', 'createdAt'],
