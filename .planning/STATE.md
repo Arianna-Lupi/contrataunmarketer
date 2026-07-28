@@ -2,18 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 3
-current_phase_name: Formulario de Prospección
+current_phase: 4
+current_phase_name: Especialistas y Aplica como Experto
 status: in_progress
-stopped_at: Fase 1 y 2 verificadas de verdad contra Neon real (migración + seed + admin confirmado por Juan). Fase 3 con plan creado, pendiente de plan-check y ejecución.
-last_updated: "2026-07-28T15:58:00.000Z"
+stopped_at: Fase 3 completa — migración leads aplicada contra Neon real, code review con 1 blocker de seguridad (Leads sin access control) corregido y verificado. Arrancando Fase 4.
+last_updated: "2026-07-28T16:45:00.000Z"
 last_activity: 2026-07-28
-last_activity_desc: Migración pages-blocks aplicada y seed corrido contra Neon real; Juan confirmó visualmente landing y admin; se corrigió jerarquía de encabezados y label de NavFooter
+last_activity_desc: Fase 3 (Formulario de Prospección) completa y verificada — migración leads aplicada, code review corregido (access control agregado, guards de anti-spam endurecidos)
 progress:
   total_phases: 4
-  completed_phases: 2
-  total_plans: 7
-  completed_plans: 6
+  completed_phases: 3
+  total_plans: 8
+  completed_plans: 7
 ---
 
 # Project State
@@ -23,16 +23,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-27)
 
 **Core value:** Que una empresa pueda completar el formulario de prospección y quedar en proceso de matching con un especialista validado (landing → form → lead capturado)
-**Current focus:** Phase 2 — Landing Page A · Cobalto
+**Current focus:** Phase 4 — Especialistas y Aplica como Experto
 
 ## Current Position
 
-Phase: 3 of 4 (Formulario de Prospección)
-Plan: 03-01-PLAN.md creado, pendiente de plan-check y ejecución
-Status: In progress — Fase 1 y 2 verificadas contra Neon real (DATABASE_URI real conectado de forma intermitente por VPN de Juan, pero migración+seed corrieron exitosamente en su terminal). Fase 1 aún tiene pendiente el deploy real a Hostinger (hPanel, checkpoint humano).
-Last activity: 2026-07-28 — Neon conectado, migración pages-blocks aplicada, seed corrido, Juan confirmó landing+admin visualmente, corregidos heading hierarchy y label de NavFooter
+Phase: 4 of 4 (Especialistas y Aplica como Experto)
+Plan: pendiente de discuss/plan
+Status: In progress — Fases 1, 2 y 3 verificadas contra Neon real. Fase 1 solo tiene pendiente el deploy real a Hostinger (hPanel, checkpoint humano). Core value del proyecto (landing → form → lead capturado) ya funciona de punta a punta contra la DB real.
+Last activity: 2026-07-28 — Fase 3 completa: migración leads aplicada, code review corregido (Leads tenía acceso público sin restricciones vía REST — cerrado con `access` control explícito, sin romper el flujo de creación desde el form público)
 
-Progress: [██████░░░░] 65%
+Progress: [████████░░] 85%
 
 ## Performance Metrics
 
@@ -92,6 +92,9 @@ None yet.
 - Fase 2 — migración `pages-blocks` aplicada y seed corrido contra Neon real; Juan confirmó visualmente que la landing y el admin (Collection Pages con doc "Home" editable por bloques) funcionan.
 - Fase 2 — corregida jerarquía de encabezados (H1→H5 y H2→H4 rotos por el HTML de referencia original; ahora H1→H2→H3 sin saltos, mismo estilo visual vía CSS).
 - Fase 2 — Global NavFooter renombrado a label "Navbar y Footer" en el admin para que sea obvio dónde editar la navegación (antes decía "Nav Footer" genérico).
+- Fase 3 — flujo landing → form → lead capturado (core value de la v1) implementado y verificado contra Neon real: Collection `Leads`, página `/contratar` con Server Action, confirmación inline, validación server-side humanizada en español, honeypot + guardia de tiempo reales.
+- Fase 3 — code review encontró y corrigió un blocker de seguridad real: `Leads.ts` no tenía `access` control, dejando PII de terceros (nombre, email, teléfono, descripción de necesidad) pública vía `GET /api/leads`, y permitiendo `POST`/`PATCH`/`DELETE` arbitrarios que se saltaban el honeypot/guardia de tiempo/status hardcodeado. Se agregó `access: { create: () => true, read/update/delete: solo autenticado }` — `create` queda público a propósito porque el Server Action usa la Local API (que bypassea `access` por diseño), así que el flujo del formulario público no se rompió; solo se cerró el acceso directo vía REST/GraphQL.
+- Fase 3 — warnings también corregidos: guardia de tiempo anti-spam era evadible omitiendo el campo `renderedAt` (ahora un valor ausente/no numérico se rechaza como sospechoso), `catch{}` descartaba la excepción real (ahora loguea el error sin loguear PII), cast sin validar de `presupuestoEstimado` (ahora se valida contra el enum real antes de asignar), y `PRESUPUESTO_OPTIONS` duplicado entre Collection y componente (unificado en `src/lib/leadOptions.ts`).
 
 ## Deferred Verification
 
@@ -111,6 +114,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-28T15:58:00.000Z
-Stopped at: Fase 1 y 2 verificadas contra Neon real; Fase 3 (Formulario de Prospección) con plan 03-01 creado y committeado, pendiente de plan-check + ejecución.
-Resume file: .planning/phases/03-formulario-de-prospecci-n/03-01-PLAN.md
+Last session: 2026-07-28T16:45:00.000Z
+Stopped at: Fase 3 completa (código + migración real + code review corregido). Arrancando discuss/plan de Fase 4 (Especialistas y Aplica como Experto).
+Resume file: .planning/phases/03-formulario-de-prospecci-n/03-01-SUMMARY.md
