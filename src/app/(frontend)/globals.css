@@ -312,6 +312,12 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
     flex-direction: row;
     flex-wrap: wrap;
   }
+  .testi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── max-width: 680px ── */
+@media (max-width: 680px) {
+  .testi-grid { grid-template-columns: 1fr; }
 }
 
 /* ── max-width: 768px ── */

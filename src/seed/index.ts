@@ -190,6 +190,57 @@ async function seed() {
   })
   console.log('✓ Sembrado global "proceso-section"')
 
+  const { totalDocs: testimoniosCount } = await payload.count({ collection: 'testimonios' })
+  if (testimoniosCount === 0) {
+    const testimonios = [
+      {
+        order: 1,
+        resultLabel: 'Resultados en 30 días',
+        quote:
+          'Encontramos un especialista SEO en 3 días. En 30 días ya teníamos resultados visibles en posicionamiento orgánico. El proceso de validación es serio.',
+        authorInitials: 'MR',
+        authorName: 'María Rodríguez',
+        authorRole: 'CMO · Agencia digital, México',
+      },
+      {
+        order: 2,
+        resultLabel: '60% de ahorro',
+        quote:
+          'Ahorramos más del 60% comparado con contratar localmente, con la misma calidad o mejor. No volvemos al modelo tradicional de reclutamiento.',
+        authorInitials: 'JL',
+        authorName: 'Jorge Leal',
+        authorRole: 'CEO · SaaS B2B, Miami',
+      },
+      {
+        order: 3,
+        resultLabel: 'Match perfecto',
+        quote:
+          'El primer candidato que nos presentaron era exactamente lo que buscábamos. Lo que normalmente nos tomaría 3 meses, tardó 4 días.',
+        authorInitials: 'AP',
+        authorName: 'Andrea Pérez',
+        authorRole: 'Directora de Marketing · E-commerce',
+      },
+    ]
+    for (const data of testimonios) {
+      await payload.create({ collection: 'testimonios', data })
+    }
+    console.log('✓ Sembrados 3 docs de la Collection "testimonios"')
+  } else {
+    console.log('· Collection "testimonios" ya tiene documentos — se omite el seed (idempotente)')
+  }
+
+  await payload.updateGlobal({
+    slug: 'testimonios-section',
+    data: {
+      sectionNumber: '03',
+      sectionLabel: 'Resultados',
+      title: 'Lo que dicen quienes ya contrataron.',
+      subtitle:
+        'Empresas de toda LATAM y EE.UU. que dejaron de perder tiempo buscando talento.',
+    },
+  })
+  console.log('✓ Sembrado global "testimonios-section"')
+
   console.log('Seed completo.')
   process.exit(0)
 }
