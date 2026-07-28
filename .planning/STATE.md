@@ -84,6 +84,7 @@ None yet.
 - Preguntas reales del formulario de prospección (ClickUp) siguen pendientes de recibir — Fase 3 usa campos estándar y deja la estructura ampliable (FORM-04).
 - Fase 1 bloqueada: falta DATABASE_URI real de Neon Postgres para correr 'npm run migrate' y crear el primer usuario admin (01-01 Task 2).
 - Fase 1 bloqueada: falta acceso/login real a hPanel de Hostinger para ejecutar el deploy (01-02 Task 2, checkpoint humano por diseño).
+- Fase 2 — refactor de arquitectura (post-review de Juan): los 7 Globals de secciones de la landing (Hero, StatsBand, EspecialidadesSection, Proceso, TestimoniosSection, Comparacion, CtaFinal) se reemplazaron por una Collection `pages` genérica con campo `layout` de blocks (mismo patrón que apturio/website/src/blocks). Código, tipos (`generate:types`), `tsc --noEmit` y `next build` verificados en limpio. La migración `20260728_175659` (crea `pages`/`pages_blocks_*`, elimina las 7 tablas viejas) está generada y commiteada pero **no aplicada** — `npx payload migrate` falló con `ECONNRESET` en 7 intentos consecutivos (mismo patrón de conexión intermitente a Neon vía VPN ya conocido). Falta correr `npx payload migrate` y luego `npm run seed` contra una conexión estable antes de que `/admin` o la landing puedan usarse con la nueva estructura.
 
 ## Deferred Verification
 
