@@ -336,6 +336,7 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   .steps::before { display: none; }
   .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .compare-wrap table { min-width: 640px; }
+  .cta h2 { font-size: 36px; }
 }
 
 /* ── max-width: 480px ── */
@@ -348,4 +349,6 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   }
   .stats .stat:last-child { border-bottom: none; }
   .steps { grid-template-columns: 1fr; }
+  .cta h2 { font-size: 28px; }
+  .cta { padding: 80px 24px; }
 }

@@ -315,6 +315,21 @@ async function seed() {
   })
   console.log('✓ Sembrado global "comparacion-section"')
 
+  await payload.updateGlobal({
+    slug: 'cta-final',
+    data: {
+      headline: '¿Listo para contratar',
+      headlineAccent: 'sin riesgos?',
+      subcopy:
+        'Cuéntanos qué necesitas y te presentamos candidatos en 48 horas. Solo pagas si contratas.',
+      ctaPrimaryLabel: 'Buscar mi especialista →',
+      ctaPrimaryHref: '/contratar',
+      ctaSecondaryLabel: 'Aplica como experto',
+      ctaSecondaryHref: '/aplica-como-experto',
+    },
+  })
+  console.log('✓ Sembrado global "cta-final"')
+
   console.log('Seed completo.')
   process.exit(0)
 }

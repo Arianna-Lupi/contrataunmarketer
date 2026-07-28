@@ -15,6 +15,7 @@ import { EspecialidadesSection } from './globals/EspecialidadesSection'
 import { Proceso } from './globals/Proceso'
 import { TestimoniosSection } from './globals/TestimoniosSection'
 import { Comparacion } from './globals/Comparacion'
+import { CtaFinal } from './globals/CtaFinal'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -35,6 +36,7 @@ export default buildConfig({
     Proceso,
     TestimoniosSection,
     Comparacion,
+    CtaFinal,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,
