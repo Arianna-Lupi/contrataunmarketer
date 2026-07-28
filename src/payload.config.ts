@@ -12,6 +12,7 @@ import { Pages } from './collections/Pages'
 import { Leads } from './collections/Leads'
 import { Media } from './collections/Media'
 import { Especialistas } from './collections/Especialistas'
+import { AplicacionesEspecialista } from './collections/AplicacionesEspecialista'
 import { NavFooter } from './globals/NavFooter'
 
 const filename = fileURLToPath(import.meta.url)
@@ -24,7 +25,7 @@ if (!process.env.PAYLOAD_SECRET) {
 }
 
 export default buildConfig({
-  collections: [Users, Especialidades, Testimonios, Pages, Leads, Media, Especialistas],
+  collections: [Users, Especialidades, Testimonios, Pages, Leads, Media, Especialistas, AplicacionesEspecialista],
   globals: [NavFooter],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,

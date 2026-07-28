@@ -34,3 +34,14 @@ export function isHoneypotFilled(value: FormDataEntryValue | null): boolean {
 export function isSubmittedTooFast(renderedAtMs: number, minMs = 2000): boolean {
   return Number.isFinite(renderedAtMs) && Date.now() - renderedAtMs < minMs
 }
+
+/**
+ * Validador server-side del campo portfolio/LinkedIn del formulario
+ * "Aplica como experto" (/aplica-como-experto, Fase 4, EXPT-01).
+ */
+export function validateUrlFormat(value: string): string | null {
+  if (value.trim().length === 0) return 'El portfolio o LinkedIn es un campo obligatorio.'
+  return /^https?:\/\/.+/i.test(value)
+    ? null
+    : 'Ingresa una URL válida (debe empezar con http:// o https://).'
+}
