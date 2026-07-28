@@ -1,6 +1,7 @@
 import { Nav } from '@/components/landing/Nav'
 import { Hero } from '@/components/landing/Hero'
 import { StatsBand } from '@/components/landing/StatsBand'
+import { Especialidades } from '@/components/landing/Especialidades'
 import { Footer } from '@/components/landing/Footer'
 
 // Evita que `next build` intente ejecutar los fetches de Payload en build-time
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Nav />
       <Hero />
       <StatsBand />
+      <Especialidades />
       <Footer />
     </main>
   )

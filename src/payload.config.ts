@@ -6,9 +6,11 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import sharp from 'sharp'
 
 import { Users } from './collections/Users'
+import { Especialidades } from './collections/Especialidades'
 import { NavFooter } from './globals/NavFooter'
 import { Hero } from './globals/Hero'
 import { StatsBand } from './globals/StatsBand'
+import { EspecialidadesSection } from './globals/EspecialidadesSection'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -20,8 +22,8 @@ if (!process.env.PAYLOAD_SECRET) {
 }
 
 export default buildConfig({
-  collections: [Users],
-  globals: [NavFooter, Hero, StatsBand],
+  collections: [Users, Especialidades],
+  globals: [NavFooter, Hero, StatsBand, EspecialidadesSection],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,
   sharp,

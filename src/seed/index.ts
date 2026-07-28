@@ -82,6 +82,78 @@ async function seed() {
   })
   console.log('✓ Sembrado global "stats-band"')
 
+  const { totalDocs: especialidadesCount } = await payload.count({ collection: 'especialidades' })
+  if (especialidadesCount === 0) {
+    const especialidades = [
+      { order: 1, name: 'SEO', description: 'Posicionamiento orgánico, técnico y de contenido' },
+      {
+        order: 2,
+        name: 'Paid Media',
+        description: 'Google Ads, Meta Ads y LinkedIn orientados a ROI real',
+      },
+      {
+        order: 3,
+        name: 'Desarrollo Web',
+        description: 'Frontend, backend y full-stack con foco en performance',
+      },
+      {
+        order: 4,
+        name: 'Automatización e IA',
+        description: 'Agentes, workflows y sistemas con inteligencia artificial',
+      },
+      {
+        order: 5,
+        name: 'Contenido',
+        description: 'Redactores, estrategas y creadores de contenido SEO',
+      },
+      {
+        order: 6,
+        name: 'Analytics',
+        description: 'Especialistas en GA4, Looker Studio y Power BI',
+      },
+      {
+        order: 7,
+        name: 'Growth Marketing',
+        description: 'Experimentación, adquisición y optimización de funnels',
+      },
+      {
+        order: 8,
+        name: 'E-commerce',
+        description: 'Shopify, WooCommerce y marketplaces como Amazon',
+      },
+    ]
+    for (const data of especialidades) {
+      await payload.create({ collection: 'especialidades', data })
+    }
+    console.log('✓ Sembrados 8 docs de la Collection "especialidades"')
+  } else {
+    console.log('· Collection "especialidades" ya tiene documentos — se omite el seed (idempotente)')
+  }
+
+  await payload.updateGlobal({
+    slug: 'especialidades-section',
+    data: {
+      sectionNumber: '01',
+      sectionLabel: 'Especialidades',
+      title: 'El experto que necesitas, cuando lo necesitas.',
+      subtitle:
+        'Desde SEO y pauta pagada hasta desarrollo e inteligencia artificial. Cada especialista pasa por una validación rigurosa antes de entrar a la base.',
+      tags: [
+        { label: 'Email marketing' },
+        { label: 'CRO' },
+        { label: 'Programmatic SEO' },
+        { label: 'Social media' },
+        { label: 'Product marketing' },
+        { label: 'UX writing' },
+        { label: 'WordPress' },
+        { label: 'Webflow' },
+        { label: 'Shopify SEO' },
+        { label: 'Marketing automation' },
+      ],
+    },
+  })
+  console.log('✓ Sembrado global "especialidades-section"')
+
   console.log('Seed completo.')
   process.exit(0)
 }
