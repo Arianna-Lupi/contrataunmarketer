@@ -3,7 +3,7 @@ import { getPayload } from 'payload'
 
 export async function Testimonios() {
   const payload = await getPayload({ config })
-  const { docs } = await payload.find({ collection: 'testimonios', sort: 'order', limit: 10 })
+  const { docs } = await payload.find({ collection: 'testimonios', limit: 10 })
   const section = await payload.findGlobal({ slug: 'testimonios-section' })
 
   return (

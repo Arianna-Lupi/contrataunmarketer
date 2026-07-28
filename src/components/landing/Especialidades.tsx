@@ -3,7 +3,7 @@ import { getPayload } from 'payload'
 
 export async function Especialidades() {
   const payload = await getPayload({ config })
-  const { docs } = await payload.find({ collection: 'especialidades', sort: 'order', limit: 100 })
+  const { docs } = await payload.find({ collection: 'especialidades', limit: 100 })
   const section = await payload.findGlobal({ slug: 'especialidades-section' })
 
   return (
