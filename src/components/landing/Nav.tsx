@@ -1,9 +1,7 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import { getNavFooter } from '@/lib/getNavFooter'
 
 export async function Nav() {
-  const payload = await getPayload({ config })
-  const navFooter = await payload.findGlobal({ slug: 'nav-footer' })
+  const navFooter = await getNavFooter()
 
   return (
     <div className="nav">
@@ -12,6 +10,7 @@ export async function Nav() {
           {navFooter.logoPrefix}
           <span>{navFooter.logoAccent}</span>
         </a>
+        <input type="checkbox" id="nav-toggle" className="nav-toggle-checkbox" />
         <ul className="nav-links">
           {(navFooter.navLinks ?? []).map((link, i) => (
             <li key={i}>
@@ -27,6 +26,11 @@ export async function Nav() {
             {navFooter.ctaPrimaryLabel}
           </a>
         </div>
+        <label htmlFor="nav-toggle" className="nav-toggle-label" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
       </div>
     </div>
   )

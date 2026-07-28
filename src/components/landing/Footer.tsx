@@ -1,9 +1,7 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import { getNavFooter } from '@/lib/getNavFooter'
 
 export async function Footer() {
-  const payload = await getPayload({ config })
-  const navFooter = await payload.findGlobal({ slug: 'nav-footer' })
+  const navFooter = await getNavFooter()
 
   return (
     <footer>
