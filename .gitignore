@@ -1,0 +1,24 @@
+# dependencies
+node_modules
+
+# next.js build output
+.next
+out
+build
+
+# env files (never commit real secrets)
+.env
+.env.local
+.env*.local
+
+# payload generated files
+payload-types.ts
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
