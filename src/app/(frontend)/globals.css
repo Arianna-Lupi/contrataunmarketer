@@ -9,6 +9,7 @@
   --cobalt-wash: #EEF1FE;
   --line: #E5E7E4;
   --line-soft: #EFF0EE;
+  --error: #C4302B;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -314,6 +315,36 @@ footer .logo span { color: #7B90FF; }
 .footer-nav a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; }
 .footer-nav a:hover { color: rgba(255,255,255,0.75); }
 footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+/* ── LEAD FORM (Fase 3) ── */
+.lead-shell { max-width: 720px; }
+.lead-intro { margin-bottom: 48px; }
+.lead-card {
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 40px;
+}
+.lead-form { display: flex; flex-direction: column; gap: 22px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.form-input, .form-select, .form-textarea {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 15px; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; background: var(--bg);
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none; border-color: var(--cobalt); background: var(--white);
+}
+.form-textarea { resize: vertical; min-height: 110px; }
+.form-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-submit-error { font-size: 13.5px; color: var(--error); }
+.form-error { font-size: 13px; color: var(--error); }
+.lead-success { text-align: center; padding: 24px 0; }
+.lead-success h2 { font-size: 28px; font-weight: 700; margin-bottom: 14px; }
+.lead-success p { font-size: 15px; color: var(--muted); max-width: 460px; margin: 0 auto; line-height: 1.7; }
 
 /* ══════════════ RESPONSIVE ══════════════ */
 

@@ -9,6 +9,7 @@ import { Users } from './collections/Users'
 import { Especialidades } from './collections/Especialidades'
 import { Testimonios } from './collections/Testimonios'
 import { Pages } from './collections/Pages'
+import { Leads } from './collections/Leads'
 import { NavFooter } from './globals/NavFooter'
 
 const filename = fileURLToPath(import.meta.url)
@@ -21,7 +22,7 @@ if (!process.env.PAYLOAD_SECRET) {
 }
 
 export default buildConfig({
-  collections: [Users, Especialidades, Testimonios, Pages],
+  collections: [Users, Especialidades, Testimonios, Pages, Leads],
   globals: [NavFooter],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,
