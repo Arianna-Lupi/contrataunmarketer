@@ -398,6 +398,8 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .compare-wrap table { min-width: 640px; }
   .cta h2 { font-size: 36px; }
+  .form-row { grid-template-columns: 1fr; }
+  .lead-card { padding: 28px 24px; }
 }
 
 /* ── max-width: 480px ── */
@@ -414,4 +416,5 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   .cta { padding: 80px 24px; }
   .nav-inner { flex-wrap: wrap; row-gap: 8px; }
   .shell { padding: 0 20px; }
+  .lead-card { padding: 24px 20px; }
 }

@@ -3,6 +3,12 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import type { RequiredDataFromCollectionSlug } from 'payload'
+import {
+  validateRequiredText,
+  validateEmailFormat,
+  isHoneypotFilled,
+  isSubmittedTooFast,
+} from '@/lib/fieldValidators'
 
 export type LeadFormState = {
   status: 'idle' | 'success' | 'error'
@@ -18,9 +24,16 @@ export async function submitLeadAction(
 ): Promise<LeadFormState> {
   // Honeypot: si el campo oculto "website" viene con cualquier valor, se le
   // hace creer al bot que funcionó, sin persistir nada.
-  const honeypot = formData.get('website')
-  if (typeof honeypot === 'string' && honeypot.trim().length > 0) {
+  if (isHoneypotFilled(formData.get('website'))) {
     return { status: 'success' }
+  }
+
+  // Guardia de tiempo: bots que autocompletan y envían al instante. Se evalúa
+  // antes de validar el resto de los campos para no perder tiempo con un
+  // envío que ya se sabe descartable.
+  const renderedAt = Number(formData.get('renderedAt'))
+  if (!Number.isFinite(renderedAt) || isSubmittedTooFast(renderedAt)) {
+    return { status: 'error', message: 'No pudimos procesar tu solicitud, intenta de nuevo.' }
   }
 
   const companyName = String(formData.get('companyName') ?? '').trim()
@@ -32,24 +45,29 @@ export async function submitLeadAction(
   const presupuestoEstimadoRaw = String(formData.get('presupuestoEstimado') ?? '').trim()
 
   const errors: Record<string, string> = {}
-  if (companyName.length === 0) errors.companyName = 'El nombre de empresa es un campo obligatorio.'
-  if (contactName.length === 0) errors.contactName = 'El nombre de contacto es un campo obligatorio.'
-  if (contactEmail.length === 0) {
-    errors.contactEmail = 'El email de contacto es un campo obligatorio.'
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
-    errors.contactEmail = 'Ingresa un email válido.'
-  }
-  const especialidadId = Number(especialidad)
-  if (especialidad.length === 0 || !Number.isInteger(especialidadId)) {
+  const companyNameError = validateRequiredText(companyName, 'El nombre de empresa')
+  if (companyNameError) errors.companyName = companyNameError
+  const contactNameError = validateRequiredText(contactName, 'El nombre de contacto')
+  if (contactNameError) errors.contactName = contactNameError
+  const contactEmailError = validateEmailFormat(contactEmail)
+  if (contactEmailError) errors.contactEmail = contactEmailError
+  const especialidadError = validateRequiredText(especialidad, 'La especialidad buscada')
+  if (especialidadError) {
+    errors.especialidad = especialidadError
+  } else if (!Number.isInteger(Number(especialidad))) {
     errors.especialidad = 'La especialidad buscada es un campo obligatorio.'
   }
-  if (descripcionNecesidad.length === 0) {
-    errors.descripcionNecesidad = 'La descripción de la necesidad es un campo obligatorio.'
-  }
+  const descripcionNecesidadError = validateRequiredText(
+    descripcionNecesidad,
+    'La descripción de la necesidad',
+  )
+  if (descripcionNecesidadError) errors.descripcionNecesidad = descripcionNecesidadError
 
   if (Object.keys(errors).length > 0) {
     return { status: 'error', errors }
   }
+
+  const especialidadId = Number(especialidad)
 
   const data: RequiredDataFromCollectionSlug<'leads'> = {
     companyName,

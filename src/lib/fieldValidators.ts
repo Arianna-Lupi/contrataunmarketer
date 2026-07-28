@@ -12,3 +12,25 @@ export function validateHref(value: unknown): true | string {
     ? true
     : 'Debe ser una ruta relativa, ancla (#) o URL http(s).'
 }
+
+/**
+ * Validadores server-side del formulario de prospección (/contratar, Fase 3).
+ * El atributo HTML `required` es solo ayuda de UX — estos chequeos son la
+ * única verificación real, corren en el Server Action antes de tocar Payload.
+ */
+export function validateRequiredText(value: string, label: string): string | null {
+  return value.trim().length === 0 ? `${label} es un campo obligatorio.` : null
+}
+
+export function validateEmailFormat(value: string): string | null {
+  if (value.trim().length === 0) return 'El email de contacto es un campo obligatorio.'
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? null : 'Ingresa un email válido.'
+}
+
+export function isHoneypotFilled(value: FormDataEntryValue | null): boolean {
+  return typeof value === 'string' && value.trim().length > 0
+}
+
+export function isSubmittedTooFast(renderedAtMs: number, minMs = 2000): boolean {
+  return Number.isFinite(renderedAtMs) && Date.now() - renderedAtMs < minMs
+}

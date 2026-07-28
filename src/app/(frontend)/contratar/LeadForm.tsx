@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useRef } from 'react'
 
 import { initialLeadFormState, submitLeadAction } from './actions'
 
@@ -17,6 +17,7 @@ const PRESUPUESTO_OPTIONS = [
 
 export function LeadForm({ especialidades }: { especialidades: Especialidad[] }) {
   const [state, formAction, isPending] = useActionState(submitLeadAction, initialLeadFormState)
+  const renderedAtRef = useRef(Date.now())
 
   if (state.status === 'success') {
     return (
@@ -36,6 +37,7 @@ export function LeadForm({ especialidades }: { especialidades: Especialidad[] })
         <label htmlFor="website-hp">No completar este campo</label>
         <input id="website-hp" type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
+      <input type="hidden" name="renderedAt" value={renderedAtRef.current} />
 
       <div className="form-row">
         <div className="form-group">
@@ -49,12 +51,18 @@ export function LeadForm({ especialidades }: { especialidades: Especialidad[] })
             name="companyName"
             required
           />
+          {state.errors?.companyName && (
+            <p className="form-error">{state.errors.companyName}</p>
+          )}
         </div>
         <div className="form-group">
           <label className="form-label" htmlFor="contactName">
             Nombre de contacto
           </label>
           <input className="form-input" id="contactName" type="text" name="contactName" required />
+          {state.errors?.contactName && (
+            <p className="form-error">{state.errors.contactName}</p>
+          )}
         </div>
       </div>
 
@@ -70,6 +78,9 @@ export function LeadForm({ especialidades }: { especialidades: Especialidad[] })
             name="contactEmail"
             required
           />
+          {state.errors?.contactEmail && (
+            <p className="form-error">{state.errors.contactEmail}</p>
+          )}
         </div>
         <div className="form-group">
           <label className="form-label" htmlFor="contactPhone">
@@ -91,6 +102,9 @@ export function LeadForm({ especialidades }: { especialidades: Especialidad[] })
             </option>
           ))}
         </select>
+        {state.errors?.especialidad && (
+          <p className="form-error">{state.errors.especialidad}</p>
+        )}
       </div>
 
       <div className="form-group">
@@ -105,6 +119,9 @@ export function LeadForm({ especialidades }: { especialidades: Especialidad[] })
           rows={5}
           placeholder="Describe el reto o proyecto que tienes en mente."
         />
+        {state.errors?.descripcionNecesidad && (
+          <p className="form-error">{state.errors.descripcionNecesidad}</p>
+        )}
       </div>
 
       <div className="form-group">
