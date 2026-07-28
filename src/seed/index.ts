@@ -241,6 +241,80 @@ async function seed() {
   })
   console.log('✓ Sembrado global "testimonios-section"')
 
+  await payload.updateGlobal({
+    slug: 'comparacion-section',
+    data: {
+      sectionNumber: '04',
+      sectionLabel: 'Comparación',
+      title: 'Por qué somos diferentes.',
+      subtitle:
+        'No somos una bolsa de trabajo ni una agencia tradicional. Somos un sistema de matching con una base de talento ya validada.',
+      columnHeaders: [
+        { label: 'Contrataunmarketer' },
+        { label: 'Freelancer sin filtro' },
+        { label: 'Agencia tradicional' },
+        { label: 'Contratación interna' },
+      ],
+      rows: [
+        {
+          criterio: 'Tiempo para arrancar',
+          cells: [
+            { text: '3–5 días', icon: 'check' },
+            { text: '2–3 semanas', icon: 'none' },
+            { text: '2–3 semanas', icon: 'none' },
+            { text: '1–3 meses', icon: 'none' },
+          ],
+        },
+        {
+          criterio: 'Candidatos validados',
+          cells: [
+            { text: 'Sí, top 1%', icon: 'check' },
+            { text: 'Sin validar', icon: 'cross' },
+            { text: 'Parcialmente', icon: 'none' },
+            { text: 'Tú validas', icon: 'cross' },
+          ],
+        },
+        {
+          criterio: 'Costo relativo',
+          cells: [
+            { text: '$$', icon: 'check' },
+            { text: '$', icon: 'none' },
+            { text: '$$$$', icon: 'none' },
+            { text: '$$$$', icon: 'none' },
+          ],
+        },
+        {
+          criterio: 'Riesgo de mala contratación',
+          cells: [
+            { text: 'Mínimo', icon: 'check' },
+            { text: 'Alto', icon: 'none' },
+            { text: 'Medio', icon: 'none' },
+            { text: 'Alto', icon: 'none' },
+          ],
+        },
+        {
+          criterio: 'Rematch gratuito',
+          cells: [
+            { text: 'Siempre', icon: 'check' },
+            { text: 'No', icon: 'cross' },
+            { text: 'No', icon: 'cross' },
+            { text: 'No', icon: 'cross' },
+          ],
+        },
+        {
+          criterio: 'Solo pagas si contratas',
+          cells: [
+            { text: 'Sí', icon: 'check' },
+            { text: 'No', icon: 'cross' },
+            { text: 'No', icon: 'cross' },
+            { text: 'No', icon: 'cross' },
+          ],
+        },
+      ],
+    },
+  })
+  console.log('✓ Sembrado global "comparacion-section"')
+
   console.log('Seed completo.')
   process.exit(0)
 }

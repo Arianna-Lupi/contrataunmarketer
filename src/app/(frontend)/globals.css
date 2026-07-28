@@ -334,6 +334,8 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   .role-arrow { display: none; }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .steps::before { display: none; }
+  .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-wrap table { min-width: 640px; }
 }
 
 /* ── max-width: 480px ── */

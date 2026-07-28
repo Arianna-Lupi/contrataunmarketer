@@ -4,6 +4,7 @@ import { StatsBand } from '@/components/landing/StatsBand'
 import { Especialidades } from '@/components/landing/Especialidades'
 import { Proceso } from '@/components/landing/Proceso'
 import { Testimonios } from '@/components/landing/Testimonios'
+import { Comparacion } from '@/components/landing/Comparacion'
 import { Footer } from '@/components/landing/Footer'
 
 // Evita que `next build` intente ejecutar los fetches de Payload en build-time
@@ -19,6 +20,7 @@ export default function HomePage() {
       <Especialidades />
       <Proceso />
       <Testimonios />
+      <Comparacion />
       <Footer />
     </main>
   )
