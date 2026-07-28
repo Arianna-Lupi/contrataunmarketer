@@ -6,6 +6,8 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import sharp from 'sharp'
 
 import { Users } from './collections/Users'
+import { NavFooter } from './globals/NavFooter'
+import { Hero } from './globals/Hero'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -18,6 +20,7 @@ if (!process.env.PAYLOAD_SECRET) {
 
 export default buildConfig({
   collections: [Users],
+  globals: [NavFooter, Hero],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,
   sharp,

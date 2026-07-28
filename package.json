@@ -12,6 +12,7 @@
     "postbuild": "cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/",
     "migrate": "payload migrate",
     "migrate:create": "payload migrate:create",
+    "seed": "tsx src/seed/index.ts",
     "start": "next start",
     "start:standalone": "node .next/standalone/server.js"
   },
