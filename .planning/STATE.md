@@ -77,6 +77,14 @@ None yet.
 - Fase 1 bloqueada: falta DATABASE_URI real de Neon Postgres para correr 'npm run migrate' y crear el primer usuario admin (01-01 Task 2).
 - Fase 1 bloqueada: falta acceso/login real a hPanel de Hostinger para ejecutar el deploy (01-02 Task 2, checkpoint humano por diseño).
 
+## Deferred Verification
+
+| Phase | State | Resume |
+|-------|-------|--------|
+| 1 | verification_deferred_human | /gsd-verify-work 1 |
+
+Juan pidió explícitamente seguir sin las credenciales de Neon/Hostinger por ahora ("seguí sin esto por ahora"). El código de la Fase 1 está completo y verificado (scaffold, wiring, sin secretos en el repo); solo falta la migración real contra Neon y el deploy real a Hostinger, ambos bloqueados por credenciales que el usuario no tenía a mano en esta sesión. Se continúa con la Fase 2 (no depende de que el deploy esté vivo) y se retoma esta verificación con `/gsd-verify-work 1` en cuanto Juan pase el connection string de Neon y haga login a hPanel.
+
 ## Deferred Items
 
 Items acknowledged and carried forward from previous milestone close:
