@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 2
-current_phase_name: Landing Page A · Cobalto
+current_phase: 3
+current_phase_name: Formulario de Prospección
 status: in_progress
-stopped_at: Fase 2 completa (4/4 planes) — ver .planning/STATE.md Deferred Verification
-last_updated: "2026-07-28T15:30:12.620Z"
+stopped_at: Fase 1 y 2 verificadas de verdad contra Neon real (migración + seed + admin confirmado por Juan). Fase 3 con plan creado, pendiente de plan-check y ejecución.
+last_updated: "2026-07-28T15:58:00.000Z"
 last_activity: 2026-07-28
-last_activity_desc: 02-04 completo (CTA final + auditoría responsive), landing A · Cobalto completa (9/9 secciones)
+last_activity_desc: Migración pages-blocks aplicada y seed corrido contra Neon real; Juan confirmó visualmente landing y admin; se corrigió jerarquía de encabezados y label de NavFooter
 progress:
-  total_phases: 2
+  total_phases: 4
   completed_phases: 2
-  total_plans: 6
+  total_plans: 7
   completed_plans: 6
 ---
 
@@ -27,12 +27,12 @@ See: .planning/PROJECT.md (updated 2026-07-27)
 
 ## Current Position
 
-Phase: 2 of 4 (Landing Page A · Cobalto)
-Plan: 4 of 4 completo — Fase 2 completa a nivel de código y verificación estructural
-Status: In progress — verificación visual/admin humana de Fase 2 diferida (mismo bloqueo de DATABASE_URI que Fase 1); Fase 1 sigue blocked/deferred en paralelo
-Last activity: 2026-07-28 — 02-04 completo (CTA final + auditoría responsive), landing A · Cobalto completa (9/9 secciones)
+Phase: 3 of 4 (Formulario de Prospección)
+Plan: 03-01-PLAN.md creado, pendiente de plan-check y ejecución
+Status: In progress — Fase 1 y 2 verificadas contra Neon real (DATABASE_URI real conectado de forma intermitente por VPN de Juan, pero migración+seed corrieron exitosamente en su terminal). Fase 1 aún tiene pendiente el deploy real a Hostinger (hPanel, checkpoint humano).
+Last activity: 2026-07-28 — Neon conectado, migración pages-blocks aplicada, seed corrido, Juan confirmó landing+admin visualmente, corregidos heading hierarchy y label de NavFooter
 
-Progress: [██████████] 100%
+Progress: [██████░░░░] 65%
 
 ## Performance Metrics
 
@@ -80,22 +80,26 @@ None yet.
 
 ### Blockers/Concerns
 
-- Fase 1: El deploy de Payload CMS + Next.js en Hostinger shared hosting (Passenger, no Docker/VPS) es un camino no probado para este stack — tratar como riesgo real a validar temprano, no asumir que funcionará igual que en Vercel.
+- Fase 1: falta acceso/login real a hPanel de Hostinger para ejecutar el deploy real (01-02 Task 2, checkpoint humano por diseño) — es lo único que queda pendiente de Fase 1.
 - Preguntas reales del formulario de prospección (ClickUp) siguen pendientes de recibir — Fase 3 usa campos estándar y deja la estructura ampliable (FORM-04).
-- Fase 1 bloqueada: falta DATABASE_URI real de Neon Postgres para correr 'npm run migrate' y crear el primer usuario admin (01-01 Task 2).
-- Fase 1 bloqueada: falta acceso/login real a hPanel de Hostinger para ejecutar el deploy (01-02 Task 2, checkpoint humano por diseño).
-- Fase 2 — refactor de arquitectura (post-review de Juan): los 7 Globals de secciones de la landing (Hero, StatsBand, EspecialidadesSection, Proceso, TestimoniosSection, Comparacion, CtaFinal) se reemplazaron por una Collection `pages` genérica con campo `layout` de blocks (mismo patrón que apturio/website/src/blocks). Código, tipos (`generate:types`), `tsc --noEmit` y `next build` verificados en limpio. La migración `20260728_175659` (crea `pages`/`pages_blocks_*`, elimina las 7 tablas viejas) está generada y commiteada pero **no aplicada** — `npx payload migrate` falló con `ECONNRESET` en 7 intentos consecutivos (mismo patrón de conexión intermitente a Neon vía VPN ya conocido). Falta correr `npx payload migrate` y luego `npm run seed` contra una conexión estable antes de que `/admin` o la landing puedan usarse con la nueva estructura.
+- La conexión a Neon desde la máquina de Juan es intermitente por su VPN (ProtonVPN activa) — Juan pidió explícitamente no desconectarla; los comandos que requieren DB (migrate/seed) a veces fallan con ECONNRESET y hay que reintentar. Se resuelve dándole a Juan los comandos exactos para que los corra él mismo cuando la conexión momentáneamente estabiliza.
+
+### Resuelto en esta sesión
+
+- Fase 1: DATABASE_URI real de Neon cargado en `.env.local`, migración inicial aplicada, primer admin creable desde `/admin`.
+- Fase 1: bug real encontrado y arreglado — faltaba `src/app/(payload)/layout.tsx` (RootLayout de Payload), causaba que `/admin/create-first-user` tirara 500 (`Cannot destructure property 'config'...`). Sin este archivo el admin nunca iba a funcionar, ni en local ni en producción.
+- Fase 2 — refactor de arquitectura (feedback directo de Juan tras revisar el admin): reemplazó 7 Globals de secciones fijas por una Collection `pages` genérica con campo `layout` de blocks (mismo patrón que apturio/website/src/blocks), para que Ari pueda agregar/quitar/reordenar secciones sin tocar código. Especialidades y Testimonios siguen siendo Collections separadas a propósito (se reutilizan en Fase 3 y 4 como relación, no se pueden embeber en bloques de una sola página). NavFooter sigue como Global (es de todo el sitio, no de una página).
+- Fase 2 — migración `pages-blocks` aplicada y seed corrido contra Neon real; Juan confirmó visualmente que la landing y el admin (Collection Pages con doc "Home" editable por bloques) funcionan.
+- Fase 2 — corregida jerarquía de encabezados (H1→H5 y H2→H4 rotos por el HTML de referencia original; ahora H1→H2→H3 sin saltos, mismo estilo visual vía CSS).
+- Fase 2 — Global NavFooter renombrado a label "Navbar y Footer" en el admin para que sea obvio dónde editar la navegación (antes decía "Nav Footer" genérico).
 
 ## Deferred Verification
 
 | Phase | State | Resume |
 |-------|-------|--------|
-| 1 | verification_deferred_human | /gsd-verify-work 1 |
-| 2 | verification_deferred_human | /gsd-verify-work 2 |
+| 1 | verification_deferred_human | /gsd-verify-work 1 (solo falta el deploy real a Hostinger — el resto ya está verificado) |
 
-Juan pidió explícitamente seguir sin las credenciales de Neon/Hostinger por ahora ("seguí sin esto por ahora"). El código de la Fase 1 está completo y verificado (scaffold, wiring, sin secretos en el repo); solo falta la migración real contra Neon y el deploy real a Hostinger, ambos bloqueados por credenciales que el usuario no tenía a mano en esta sesión. Se continúa con la Fase 2 (no depende de que el deploy esté vivo) y se retoma esta verificación con `/gsd-verify-work 1` en cuanto Juan pase el connection string de Neon y haga login a hPanel.
-
-La Fase 2 (landing completa, 9/9 secciones) quedó igual de completa en código: `npx payload generate:types`, `npx tsc --noEmit` y `npx next build` pasan sin error en los 4 planes, y todo el contenido dinámico vive en Globals/Collections de Payload con seed idempotente listo (`npm run seed`). Lo que falta es 100% verificación humana que requiere una base real: abrir `/admin` y confirmar que los Globals/Collections se editan sin tocar código, correr el seed contra Neon y ver el HTML final renderizado en navegador (nav sticky, colores, responsive en 375/768/1440px). Ninguna de estas verificaciones se pudo automatizar en este entorno (Docker instalado pero el daemon no corría). Retomar con `/gsd-verify-work 2` en cuanto el `DATABASE_URI` real de Neon esté disponible — probablemente en la misma sesión en que se resuelva el bloqueo de Fase 1, ya que ambas fases comparten la misma base.
+Fase 2 se retiró de esta tabla: quedó verificada de verdad (DB real, admin confirmado por Juan, bugs de heading/label corregidos).
 
 ## Deferred Items
 
@@ -107,6 +111,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-28T15:30:12.605Z
-Stopped at: Fase 2 completa (4/4 planes) — ver .planning/STATE.md Deferred Verification
-Resume file: .planning/phases/02-landing-page-a-cobalto/02-04-SUMMARY.md
+Last session: 2026-07-28T15:58:00.000Z
+Stopped at: Fase 1 y 2 verificadas contra Neon real; Fase 3 (Formulario de Prospección) con plan 03-01 creado y committeado, pendiente de plan-check + ejecución.
+Resume file: .planning/phases/03-formulario-de-prospecci-n/03-01-PLAN.md
