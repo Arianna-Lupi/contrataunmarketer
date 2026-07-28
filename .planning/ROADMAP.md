@@ -73,7 +73,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundación Técnica y Deploy en Hostinger | 0/2 | Not started | - |
+| 1. Fundación Técnica y Deploy en Hostinger | 0/2 (parcial) | Blocked — falta DATABASE_URI real de Neon y login a hPanel de Hostinger | - |
 | 2. Landing Page A · Cobalto | 0/TBD | Not started | - |
 | 3. Formulario de Prospección | 0/TBD | Not started | - |
 | 4. Especialistas y Aplica como Experto | 0/TBD | Not started | - |
