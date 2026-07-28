@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { validateUrlFormatField } from '@/lib/fieldValidators'
+
 // Collection EXPT-01: aplicaciones de nuevos especialistas a la base de
 // talento, enviadas desde /aplica-como-experto. NO da de alta automática en
 // `especialistas` — Ari revisa cada aplicación manualmente desde /admin y
@@ -60,6 +62,10 @@ export const AplicacionesEspecialista: CollectionConfig = {
       required: true,
       label: 'Portfolio o LinkedIn',
       maxLength: 500,
+      // WR-02: defensa en profundidad — sin esto, el formato de la URL solo
+      // se validaba en `submitAplicacionAction` (Server Action), que un
+      // futuro uso directo de la API o una edición desde /admin se saltaría.
+      validate: validateUrlFormatField,
     },
     {
       name: 'status',

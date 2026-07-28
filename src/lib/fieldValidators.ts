@@ -45,3 +45,19 @@ export function validateUrlFormat(value: string): string | null {
     ? null
     : 'Ingresa una URL válida (debe empezar con http:// o https://).'
 }
+
+/**
+ * WR-02: adapta `validateUrlFormat` a la firma `validate` de un field de
+ * Payload (`true | string`), para que `portfolioUrl` quede validado también
+ * a nivel de Collection (defensa en profundidad) y no dependa únicamente del
+ * chequeo que corre en el Server Action de `/aplica-como-experto`. Los
+ * valores vacíos se dejan pasar (`true`) porque `required: true` en el field
+ * ya cubre ese caso; acá solo se valida el formato cuando hay contenido.
+ */
+export function validateUrlFormatField(value: unknown): true | string {
+  if (value === undefined || value === null || value === '') return true
+  if (typeof value !== 'string') {
+    return 'Ingresa una URL válida (debe empezar con http:// o https://).'
+  }
+  return validateUrlFormat(value) ?? true
+}
