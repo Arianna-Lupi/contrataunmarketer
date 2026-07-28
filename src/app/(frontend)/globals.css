@@ -315,16 +315,12 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   .testi-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ── max-width: 680px ── */
-@media (max-width: 680px) {
-  .testi-grid { grid-template-columns: 1fr; }
-}
-
 /* ── max-width: 768px ── */
 @media (max-width: 768px) {
   .hero h1 { font-size: 44px; }
   .nav-links { display: none; }
   .stats { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 64px 0; }
   .section-head { grid-template-columns: 1fr; }
   .role-row {
     grid-template-columns: 32px 1fr;
@@ -334,6 +330,7 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   .role-arrow { display: none; }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .steps::before { display: none; }
+  .testi-grid { grid-template-columns: 1fr; }
   .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .compare-wrap table { min-width: 640px; }
   .cta h2 { font-size: 36px; }
@@ -351,4 +348,6 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
   .steps { grid-template-columns: 1fr; }
   .cta h2 { font-size: 28px; }
   .cta { padding: 80px 24px; }
+  .nav-inner { flex-wrap: wrap; row-gap: 8px; }
+  .shell { padding: 0 20px; }
 }
