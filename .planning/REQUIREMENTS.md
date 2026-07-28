@@ -19,9 +19,9 @@
 
 ### Especialistas (colección Payload)
 
-- [ ] **ESPC-01**: Colección "Especialistas" en Payload con campos: nombre, foto, especialidad (relación a categorías de especialidad), skills/tags, disponibilidad, bio corta
+- [x] **ESPC-01**: Colección "Especialistas" en Payload con campos: nombre, foto, especialidad (relación a categorías de especialidad), skills/tags, disponibilidad, bio corta
 - [x] **ESPC-02**: Los 8 roles de especialidad son un contenido gestionable (colección o global), no texto fijo en el frontend
-- [ ] **ESPC-03**: Página o sección que liste especialistas disponibles por especialidad (para soportar el pivot de outsourcing individual estilo MarketerHire)
+- [x] **ESPC-03**: Página o sección que liste especialistas disponibles por especialidad (para soportar el pivot de outsourcing individual estilo MarketerHire)
 
 ### Formulario de prospección
 
@@ -32,7 +32,7 @@
 
 ### Aplica como experto
 
-- [ ] **EXPT-01**: Flujo/página "Aplica como experto" para que especialistas apliquen a la base de talento (formulario básico: nombre, especialidad, email, portfolio/LinkedIn)
+- [x] **EXPT-01**: Flujo/página "Aplica como experto" para que especialistas apliquen a la base de talento (formulario básico: nombre, especialidad, email, portfolio/LinkedIn)
 
 ### CMS / Admin
 
@@ -98,9 +98,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FORM-02 | Phase 3 | Pending |
 | FORM-03 | Phase 3 | Pending |
 | FORM-04 | Phase 3 | Pending |
-| ESPC-01 | Phase 4 | Pending |
-| ESPC-03 | Phase 4 | Pending |
-| EXPT-01 | Phase 4 | Pending |
+| ESPC-01 | Phase 4 | Complete |
+| ESPC-03 | Phase 4 | Complete |
+| EXPT-01 | Phase 4 | Complete |
 
 **Coverage:**
 

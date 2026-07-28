@@ -14,7 +14,7 @@ ContrataUnMarketer pasa de cero a un marketplace de matching funcional en cuatro
 - [ ] **Phase 1: Fundación Técnica y Deploy en Hostinger** - Payload + Next.js + Neon desplegado y accesible en Hostinger, de-riesgando el camino de infraestructura antes de construir features
 - [ ] **Phase 2: Landing Page A · Cobalto** - Landing completa con todas las secciones, estilo A · Cobalto, contenido editable desde Payload
 - [ ] **Phase 3: Formulario de Prospección** - Flujo de captura de leads (core value): empresa completa el form y queda como lead consultable en Payload
-- [ ] **Phase 4: Especialistas y Aplica como Experto** - Colección de especialistas y flujo de aplicación de talento, soportando el pivot a outsourcing individual
+- [x] **Phase 4: Especialistas y Aplica como Experto** - Colección de especialistas y flujo de aplicación de talento, soportando el pivot a outsourcing individual
 
 ## Phase Details
 
