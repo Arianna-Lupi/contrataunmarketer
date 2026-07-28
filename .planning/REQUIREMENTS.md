@@ -12,8 +12,8 @@
 - [x] **LAND-03**: Banda de stats (500+ especialistas, 48h match, 95% tasa contratación, 60% ahorro) editable desde Payload
 - [x] **LAND-04**: Sección Especialidades — 8 roles (SEO, Paid Media, Desarrollo Web, Automatización e IA, Contenido, Analytics, Growth Marketing, E-commerce) + tags de skills, gestionados como contenido de Payload (no hardcodeados)
 - [x] **LAND-05**: Sección Proceso — 4 pasos (Hoy / 48h / Esta semana / Este mes)
-- [ ] **LAND-06**: Sección Testimonios (3 casos con resultado destacado, nombre, rol, empresa)
-- [ ] **LAND-07**: Tabla comparativa (Contrataunmarketer vs. freelancer sin filtro vs. agencia tradicional vs. contratación interna)
+- [x] **LAND-06**: Sección Testimonios (3 casos con resultado destacado, nombre, rol, empresa)
+- [x] **LAND-07**: Tabla comparativa (Contrataunmarketer vs. freelancer sin filtro vs. agencia tradicional vs. contratación interna)
 - [x] **LAND-08**: CTA final + footer con nav secundaria
 - [x] **LAND-09**: Sitio responsive (el diseño de referencia es desktop 1440px; adaptar a mobile/tablet)
 
@@ -88,8 +88,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LAND-03 | Phase 2 | Complete |
 | LAND-04 | Phase 2 | Complete |
 | LAND-05 | Phase 2 | Complete |
-| LAND-06 | Phase 2 | Pending |
-| LAND-07 | Phase 2 | Pending |
+| LAND-06 | Phase 2 | Complete |
+| LAND-07 | Phase 2 | Complete |
 | LAND-08 | Phase 2 | Complete |
 | LAND-09 | Phase 2 | Complete |
 | CMS-01 | Phase 2 | Complete |

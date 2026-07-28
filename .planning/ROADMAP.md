@@ -48,13 +48,13 @@ Plans:
   3. Los 8 roles de especialidad viven en una colección/global de Payload (no como texto fijo en el frontend), y esa taxonomía queda lista para ser reutilizada por la colección de especialistas y el formulario de prospección en fases posteriores.
   4. La landing se ve y funciona correctamente en mobile, tablet y desktop (el diseño de referencia es desktop 1440px).
 
-**Plans**: 2/4 plans executed
+**Plans**: 3/4 plans executed
 
 Plans:
 
 - [x] 02-01-PLAN.md — Foundation: CSS/fuentes A · Cobalto + Globals nav-footer/hero/stats-band + Nav/Hero/Stats/Footer end-to-end (tracer)
 - [x] 02-02-PLAN.md — Especialidades (Collection, 8 roles + tags) + Proceso (4 pasos)
-- [ ] 02-03-PLAN.md — Testimonios (3 casos) + Comparación (tabla 6x4)
+- [x] 02-03-PLAN.md — Testimonios (3 casos) + Comparación (tabla 6x4)
 - [ ] 02-04-PLAN.md — CTA final + auditoría responsive de las 9 secciones combinadas
 
 **UI hint**: yes
@@ -96,7 +96,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Fundación Técnica y Deploy en Hostinger | 0/2 (parcial) | Blocked — falta DATABASE_URI real de Neon y login a hPanel de Hostinger | - |
-| 2. Landing Page A · Cobalto | 2/4 | In Progress|  |
+| 2. Landing Page A · Cobalto | 3/4 | In Progress|  |
 | 3. Formulario de Prospección | 0/TBD | Not started | - |
 | 4. Especialistas y Aplica como Experto | 0/TBD | Not started | - |
 
