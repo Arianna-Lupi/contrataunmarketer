@@ -90,7 +90,13 @@ Plans:
   2. Un visitante puede ver una página que lista los especialistas disponibles, agrupados o filtrables por especialidad.
   3. Un especialista puede completar el formulario "Aplica como experto" (nombre, especialidad, email, portfolio/LinkedIn) para sumarse a la base de talento.
 
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+
+- [ ] 04-01-PLAN.md — Collection `especialistas` + `media` (upload) + página /especialistas agrupada por especialidad (tracer + responsive/migración)
+- [ ] 04-02-PLAN.md — Collection `aplicaciones-especialista` + página/formulario /aplica-como-experto (tracer + validación por campo/migración)
+
 **UI hint**: yes
 
 ## Progress
@@ -103,7 +109,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Fundación Técnica y Deploy en Hostinger | 0/2 (parcial) | Blocked — falta DATABASE_URI real de Neon y login a hPanel de Hostinger | - |
 | 2. Landing Page A · Cobalto | 4/4 | In Progress|  |
 | 3. Formulario de Prospección | 0/1 | Not started | - |
-| 4. Especialistas y Aplica como Experto | 0/TBD | Not started | - |
+| 4. Especialistas y Aplica como Experto | 0/2 | Not started | - |
 
 ---
 *Roadmap created: 2026-07-27*
