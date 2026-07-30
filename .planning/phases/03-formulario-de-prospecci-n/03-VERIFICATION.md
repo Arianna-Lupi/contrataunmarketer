@@ -1,14 +1,19 @@
 ---
 phase: 03-formulario-de-prospeccion
-verified: 2026-07-29T00:00:00Z
+verified: 2026-07-30T00:00:00Z
 status: human_needed
 score: 7/7 must-haves verified (code-level)
 behavior_unverified: 0
 overrides_applied: 0
+real_bug_found_and_fixed:
+  description: "Juan probó /contratar en vivo (primer intento real de este ítem) y encontró un 500 real: 'A \"use server\" file can only export async functions, found object.' `actions.ts` (marcado 'use server') exportaba `LeadFormState` (type) e `initialLeadFormState` (const objeto) además de la función async — Next.js prohíbe cualquier export no-función en un archivo 'use server'. Mismo bug exacto en `aplica-como-experto/actions.ts` (Fase 4)."
+  fix: "Se movieron el type y la const a un archivo nuevo sin 'use server' (`contratar/form-state.ts` y `aplica-como-experto/form-state.ts`), importados desde ahí en LeadForm.tsx/ApplyForm.tsx. `actions.ts` en ambas rutas ahora exporta únicamente la función async. Verificado: tsc limpio, `next build` limpio (69s, sin warnings de export)."
+  commit: "9f9f2aa"
+  reverification_status: "Juan optó por no re-probar en vivo de inmediato ('seguí sin esto por ahora, confío en el fix') — el fix está verificado a nivel de compilación/build pero el re-envío real en navegador queda como el punto #1 de human_verification, ahora con mayor prioridad al ser la segunda vez que se pide."
 human_verification:
   - test: "Con `npm run dev` corriendo contra la Neon real (DATABASE_URI configurado), abrir http://localhost:3000/contratar, completar el formulario con datos válidos y enviarlo."
     expected: "El formulario es reemplazado inline por el panel '¡Listo! Ya tenemos tu solicitud.' sin redirect ni recarga, Y aparece un documento nuevo en /admin → Collection Leads (grupo 'Prospección') con status 'Nuevo', con la especialidad seleccionada correctamente relacionada."
-    why_human: "Es el flujo de core value del proyecto entero (landing → form → lead capturado). El código, el schema de Payload y la migración aplicada a Neon coinciden exactamente (verificado estáticamente), pero ningún artefacto de la fase (SUMMARY, REVIEW, REVIEW-FIX) documenta que alguien haya abierto realmente el navegador y confirmado que el POST llega, se persiste y se ve en /admin tras aplicarse la migración. El propio 03-01-SUMMARY.md deja esto explícitamente como 'Pendiente'. El verificador intentó una conexión directa a Neon para confirmar el conteo de filas de `leads` y recibió `ECONNRESET` en 3 intentos consecutivos — consistente con el patrón de conectividad intermitente a Neon vía VPN ya documentado en Fases 1-3, pero no permite cerrar esta verificación por vía puramente automatizada."
+    why_human: "Es el flujo de core value del proyecto entero (landing → form → lead capturado). PRIMER INTENTO REAL (2026-07-30): Juan probó este flujo y encontró un 500 real (ver `real_bug_found_and_fixed` arriba) — confirma que la verificación humana no era redundante, era necesaria. El bug ya está corregido y compila limpio, pero el re-envío real en navegador contra Neon aún no se confirmó tras el fix."
   - test: "Enviar el formulario con un campo requerido vacío (p.ej. dejar 'Nombre de empresa' en blanco) y confirmar el mensaje de error en español bajo ese campo, sin perder los demás valores ya escritos."
     expected: "Aparece `<p className=\"form-error\">` en español bajo el campo vacío; el resto de los campos conserva lo ya tecleado; no se crea ningún Lead."
     why_human: "Comportamiento de UX en tiempo real (persistencia de valores no controlados del formulario tras un `useActionState` fallido) — no verificable por grep/inspección estática."
@@ -126,7 +131,7 @@ Ver el bloque `human_verification` del frontmatter para el detalle completo. Res
 
 No se encontraron gaps de código: todos los artefactos son reales (no stubs), están correctamente conectados, compilan limpio (`tsc`, `next build`), y el modelo de datos en la migración aplicada coincide exactamente con la Collection actual. El hallazgo crítico de seguridad (CR-01, acceso público a `leads` vía REST) fue corregido en Fase 3 y luego refinado correctamente en Fase 4 (`create: () => false`), confirmado leyendo el archivo real en disco.
 
-La razón por la que el status no es `passed` es exclusivamente la ausencia de una confirmación humana en vivo del flujo completo (navegador real + Neon real + revisión de `/admin`) — ítem que el propio `03-01-SUMMARY.md` dejó como "Pendiente" y que ningún artefacto posterior (`03-REVIEW.md`, `03-REVIEW-FIX.md`) documenta como completado. Dado que este es explícitamente "el flujo que constituye el core value de la v1" (ROADMAP.md), y que el propio entorno de verificación experimentó `ECONNRESET` intentando esta misma confirmación contra Neon, se prioriza la cautela: se recomienda que un humano haga esta prueba puntual antes de considerar la Fase 3 completamente cerrada, aunque no se anticipa que vaya a fallar dado el estado del código.
+La razón por la que el status no es `passed` es la ausencia de una confirmación humana en vivo del flujo completo (navegador real + Neon real + revisión de `/admin`). **Esta cautela resultó justificada**: en el primer intento real (2026-07-30), Juan encontró un 500 genuino (export inválido en un archivo `'use server'`) que ningún chequeo estático (`tsc`, `next build`, greps) había detectado, porque TypeScript no marca ese patrón como error de tipos — es una restricción específica del runtime de Next.js sobre archivos `'use server'`. El bug ya está corregido (commit `9f9f2aa`) y verificado a nivel de compilación, pero el re-envío real en navegador aún no se confirmó tras el fix — se mantiene como el ítem #1 de human_verification, ahora con evidencia directa de que "no se anticipa que vaya a fallar" fue una expectativa incorrecta la primera vez.
 
 ---
 
