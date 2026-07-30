@@ -11,14 +11,7 @@ import {
   isHoneypotFilled,
   isSubmittedTooFast,
 } from '@/lib/fieldValidators'
-
-export type AplicacionFormState = {
-  status: 'idle' | 'success' | 'error'
-  errors?: Record<string, string>
-  message?: string
-}
-
-export const initialAplicacionFormState: AplicacionFormState = { status: 'idle' }
+import type { AplicacionFormState } from './form-state'
 
 export async function submitAplicacionAction(
   prevState: AplicacionFormState,

@@ -11,14 +11,7 @@ import {
   isSubmittedTooFast,
 } from '@/lib/fieldValidators'
 import { PRESUPUESTO_VALUES } from '@/lib/leadOptions'
-
-export type LeadFormState = {
-  status: 'idle' | 'success' | 'error'
-  errors?: Record<string, string>
-  message?: string
-}
-
-export const initialLeadFormState: LeadFormState = { status: 'idle' }
+import type { LeadFormState } from './form-state'
 
 export async function submitLeadAction(
   prevState: LeadFormState,

@@ -5,7 +5,8 @@ import { useActionState, useRef } from 'react'
 import { HoneypotField } from '@/components/HoneypotField'
 import { PRESUPUESTO_OPTIONS } from '@/lib/leadOptions'
 
-import { initialLeadFormState, submitLeadAction } from './actions'
+import { submitLeadAction } from './actions'
+import { initialLeadFormState } from './form-state'
 
 type Especialidad = { id: string; name: string }
 

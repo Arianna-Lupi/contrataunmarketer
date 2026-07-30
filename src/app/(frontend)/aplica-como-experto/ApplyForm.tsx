@@ -4,7 +4,8 @@ import { useActionState, useRef } from 'react'
 
 import { HoneypotField } from '@/components/HoneypotField'
 
-import { initialAplicacionFormState, submitAplicacionAction } from './actions'
+import { submitAplicacionAction } from './actions'
+import { initialAplicacionFormState } from './form-state'
 
 type Especialidad = { id: string; name: string }
 
