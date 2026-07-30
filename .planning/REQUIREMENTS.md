@@ -25,10 +25,10 @@
 
 ### Formulario de prospección
 
-- [ ] **FORM-01**: Formulario de prospección con campos estándar: nombre de empresa, contacto (nombre, email, teléfono), especialidad buscada, descripción de la necesidad, presupuesto estimado
-- [ ] **FORM-02**: Envío del formulario crea un lead/entrada consultable desde el admin de Payload
-- [ ] **FORM-03**: Confirmación visual al usuario tras enviar el formulario (sin depender de las preguntas finales de ClickUp, que se integrarán después)
-- [ ] **FORM-04**: Estructura del formulario diseñada para poder ampliar campos fácilmente cuando lleguen las preguntas reales de ClickUp
+- [x] **FORM-01**: Formulario de prospección con campos estándar: nombre de empresa, contacto (nombre, email, teléfono), especialidad buscada, descripción de la necesidad, presupuesto estimado
+- [x] **FORM-02**: Envío del formulario crea un lead/entrada consultable desde el admin de Payload
+- [x] **FORM-03**: Confirmación visual al usuario tras enviar el formulario (sin depender de las preguntas finales de ClickUp, que se integrarán después)
+- [x] **FORM-04**: Estructura del formulario diseñada para poder ampliar campos fácilmente cuando lleguen las preguntas reales de ClickUp
 
 ### Aplica como experto
 
@@ -37,12 +37,12 @@
 ### CMS / Admin
 
 - [x] **CMS-01**: Payload CMS admin funcional para editar: stats del hero, especialidades, testimonios, tabla comparativa, y especialistas — sin tocar código
-- [ ] **CMS-02**: Modelo de datos en Neon (Postgres) vía `@payloadcms/db-postgres`, usando URL pooler de Neon en producción
+- [x] **CMS-02**: Modelo de datos en Neon (Postgres) vía `@payloadcms/db-postgres`, usando URL pooler de Neon en producción
 
 ### Infraestructura
 
-- [ ] **INFR-01**: Deploy funcional en Hostinger (shared hosting, Node.js app vía hPanel)
-- [ ] **INFR-02**: Conexión a Neon configurada con variables de entorno (`DATABASE_URI`, `PAYLOAD_SECRET`) sin secretos hardcodeados
+- [ ] **INFR-01**: Deploy funcional en Hostinger (shared hosting, Node.js app vía hPanel) — pendiente: checkpoint humano, requiere login real a hPanel de Juan
+- [x] **INFR-02**: Conexión a Neon configurada con variables de entorno (`DATABASE_URI`, `PAYLOAD_SECRET`) sin secretos hardcodeados
 
 ## v2 Requirements
 
@@ -80,9 +80,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CMS-02 | Phase 1 | Pending |
-| INFR-01 | Phase 1 | Pending |
-| INFR-02 | Phase 1 | Pending |
+| CMS-02 | Phase 1 | Complete |
+| INFR-01 | Phase 1 | Pending (deploy real a Hostinger, checkpoint humano) |
+| INFR-02 | Phase 1 | Complete |
 | LAND-01 | Phase 2 | Complete |
 | LAND-02 | Phase 2 | Complete |
 | LAND-03 | Phase 2 | Complete |
@@ -94,10 +94,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LAND-09 | Phase 2 | Complete |
 | CMS-01 | Phase 2 | Complete |
 | ESPC-02 | Phase 2 | Complete |
-| FORM-01 | Phase 3 | Pending |
-| FORM-02 | Phase 3 | Pending |
-| FORM-03 | Phase 3 | Pending |
-| FORM-04 | Phase 3 | Pending |
+| FORM-01 | Phase 3 | Complete |
+| FORM-02 | Phase 3 | Complete |
+| FORM-03 | Phase 3 | Complete |
+| FORM-04 | Phase 3 | Complete |
 | ESPC-01 | Phase 4 | Complete |
 | ESPC-03 | Phase 4 | Complete |
 | EXPT-01 | Phase 4 | Complete |
