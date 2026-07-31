@@ -65,23 +65,23 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TEL-01 | TBD | Pending |
-| TEL-02 | TBD | Pending |
-| TEL-03 | TBD | Pending |
-| NOTIF-01 | TBD | Pending |
-| NOTIF-02 | TBD | Pending |
-| NOTIF-03 | TBD | Pending |
-| NOTIF-04 | TBD | Pending |
-| ANIM-01 | TBD | Pending |
-| ANIM-02 | TBD | Pending |
-| ANIM-03 | TBD | Pending |
+| TEL-01 | Phase 5 | Pending |
+| TEL-02 | Phase 5 | Pending |
+| TEL-03 | Phase 5 | Pending |
+| NOTIF-01 | Phase 6 | Pending |
+| NOTIF-02 | Phase 6 | Pending |
+| NOTIF-03 | Phase 6 | Pending |
+| NOTIF-04 | Phase 6 | Pending |
+| ANIM-01 | Phase 7 | Pending |
+| ANIM-02 | Phase 7 | Pending |
+| ANIM-03 | Phase 7 | Pending |
 
 **Coverage:**
 
 - v1.1 requirements: 10 total
-- Mapped to phases: 0 (pendiente de roadmap)
-- Unmapped: 10 ⚠️
+- Mapped to phases: 10 (Phase 5: TEL-01..03, Phase 6: NOTIF-01..04, Phase 7: ANIM-01..03)
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-07-31*
-*Last updated: 2026-07-31 after definition*
+*Last updated: 2026-07-31 after roadmap creation (v1.1: Phases 5-7)*
