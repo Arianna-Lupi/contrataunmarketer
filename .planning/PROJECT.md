@@ -1,5 +1,15 @@
 # ContrataUnMarketer
 
+## Current Milestone: v1.1 Mejoras Post-Lanzamiento
+
+**Goal:** Sumar las mejoras pedidas por Juan tras el lanzamiento de v1.0 y cerrar el deploy real pendiente.
+
+**Target features:**
+- Selector de prefijo telefónico en el campo de teléfono de `/contratar`
+- Notificación por email al equipo cuando entra un lead nuevo
+- Micro-animaciones (scroll y botones) en la landing
+- Deploy real a Hostinger (cerrar checkpoint humano pendiente desde v1.0)
+
 ## What This Is
 
 Web de marketplace/matching que conecta empresas con especialistas de marketing, desarrollo y automatización con IA validados en LATAM (SEO, paid media, dev, growth, contenido, etc.). Reemplaza el proyecto anterior de "agencia AprendoClub", que se descartó. Inspirado en marketerhire.com: empresas prospectan tanto equipos completos como especialistas individuales para outsourcing puntual ("¿necesitas un SEO? contrátalo aquí"). Construida en Payload CMS, DB en Neon, hosting en Hostinger.
@@ -86,4 +96,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-30 after v1.0 milestone*
+*Last updated: 2026-07-30 after starting v1.1 milestone*

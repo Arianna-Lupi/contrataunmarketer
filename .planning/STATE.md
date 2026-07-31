@@ -1,19 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
-status: Awaiting next milestone
-stopped_at: Las 4 fases de la v1 completas en código y verificadas contra Neon real. 21/21 requisitos cubiertos. Pendiente correr /gsd-audit-milestone → /gsd-complete-milestone → /gsd-cleanup para cerrar formalmente el milestone v1.0.
-last_updated: "2026-07-31T03:41:17.399Z"
+milestone: v1.1
+milestone_name: Mejoras Post-Lanzamiento
+status: planning
+last_updated: "2026-07-31T03:57:38.921Z"
 last_activity: 2026-07-30
-last_activity_desc: Milestone v1.0 completed and archived
 progress:
-  total_phases: 4
-  completed_phases: 4
-  total_plans: 9
-  completed_plans: 9
-current_phase: 4
-current_phase_name: Especialistas y Aplica como Experto
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
@@ -27,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-07-27)
 
 ## Current Position
 
-Phase: Milestone v1.0 complete
+Phase: Not started (defining requirements)
 Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-07-30 — Milestone v1.0 completed and archived
+Status: Defining requirements
+Last activity: 2026-07-30 — Milestone v1.1 started
 
 ## Performance Metrics
 
