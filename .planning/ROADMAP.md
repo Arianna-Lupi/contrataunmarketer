@@ -35,7 +35,11 @@
   1. Usuario ve un selector de país (bandera + código) junto al campo de teléfono en `/contratar`, con un país por defecto sensato para LATAM.
   2. Al cambiar de país mientras llena el formulario, el número que ya escribió no se borra ni se resetea.
   3. Al enviar el formulario, el teléfono llega completo en formato E.164 al Server Action y queda guardado así en `Leads.contactPhone` — verificado con un submit real, no solo visualmente.
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 05-01-PLAN.md — Selector de país (react-phone-number-input) end-to-end hasta Leads.contactPhone en E.164, con checkpoint de legitimidad de paquete y verificación runtime real de TEL-03
+
 **UI hint**: yes
 
 ### Phase 6: Notificación de Leads por Email
@@ -69,7 +73,7 @@
 | 2. Landing Page A · Cobalto | v1.0 | 4/4 | Complete | 2026-07-28 |
 | 3. Formulario de Prospección | v1.0 | 1/1 | Complete | 2026-07-30 |
 | 4. Especialistas y Aplica como Experto | v1.0 | 2/2 | Complete | 2026-07-30 |
-| 5. Selector de Prefijo Telefónico | v1.1 | 0/TBD | Not started | - |
+| 5. Selector de Prefijo Telefónico | v1.1 | 0/1 | Planned | - |
 | 6. Notificación de Leads por Email | v1.1 | 0/TBD | Not started | - |
 | 7. Micro-animaciones de Landing | v1.1 | 0/TBD | Not started | - |
 
