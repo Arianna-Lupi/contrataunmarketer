@@ -2,18 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 4
-current_phase_name: Especialistas y Aplica como Experto
-status: in_progress
-stopped_at: Las 4 fases de la v1 están completas en código y verificadas contra Neon real. Solo quedan 2 pendientes puntuales, ninguno bloqueante de código — correr `npm run seed` (link de footer) y el deploy real a Hostinger (Fase 1, checkpoint humano).
-last_updated: "2026-07-28T19:15:00.000Z"
-last_activity: 2026-07-28
-last_activity_desc: Fase 4 (Especialistas y Aplica como Experto) completa — migraciones aplicadas, code review encontró y corrigió un segundo blocker de seguridad (create público en REST para Leads/AplicacionesEspecialista), verificación sin gaps de código
+status: Awaiting next milestone
+stopped_at: Las 4 fases de la v1 completas en código y verificadas contra Neon real. 21/21 requisitos cubiertos. Pendiente correr /gsd-audit-milestone → /gsd-complete-milestone → /gsd-cleanup para cerrar formalmente el milestone v1.0.
+last_updated: "2026-07-31T03:41:17.399Z"
+last_activity: 2026-07-30
+last_activity_desc: Milestone v1.0 completed and archived
 progress:
   total_phases: 4
   completed_phases: 4
   total_plans: 9
   completed_plans: 9
+current_phase: 4
+current_phase_name: Especialistas y Aplica como Experto
 ---
 
 # Project State
@@ -27,12 +27,10 @@ See: .planning/PROJECT.md (updated 2026-07-27)
 
 ## Current Position
 
-Phase: 4 of 4 (Especialistas y Aplica como Experto) — ÚLTIMA FASE, completa
-Plan: 04-01 y 04-02 completos y verificados
-Status: Las 21 requisitos v1 están cubiertos y las 4 fases completas en código, contra Neon real. Solo quedan 2 pendientes puntuales sin relación con calidad de código: (1) `npm run seed` para poblar el link "Especialistas" del footer, (2) deploy real a Hostinger (Fase 1, checkpoint humano de hPanel). El core value (landing → form → lead capturado) y el pivot de especialistas (MarketerHire-style) funcionan de punta a punta contra la DB real.
-Last activity: 2026-07-28 — Fase 4 completa: Collections Especialistas/Media/AplicacionesEspecialista, páginas /especialistas y /aplica-como-experto, migraciones aplicadas, code review encontró y corrigió un segundo blocker de seguridad real
-
-Progress: [██████████] 100%
+Phase: Milestone v1.0 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-07-30 — Milestone v1.0 completed and archived
 
 ## Performance Metrics
 
@@ -123,3 +121,7 @@ Items acknowledged and deferred at milestone close on 2026-07-30:
 Last session: 2026-07-28T19:15:00.000Z
 Stopped at: Las 4 fases de la v1 completas en código y verificadas contra Neon real. 21/21 requisitos cubiertos. Pendiente correr /gsd-audit-milestone → /gsd-complete-milestone → /gsd-cleanup para cerrar formalmente el milestone v1.0.
 Resume file: .planning/phases/04-especialistas-y-aplica-como-experto/04-VERIFICATION.md
+
+## Operator Next Steps
+
+- Start the next milestone with /gsd-new-milestone

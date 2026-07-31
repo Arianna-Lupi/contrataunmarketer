@@ -19,18 +19,20 @@ Que una empresa pueda completar el formulario de prospección y quedar en proces
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Landing page con dirección visual A · Cobalto (9 secciones, responsive) — v1.0
+- ✓ Payload CMS admin editable sin tocar código (Pages con blocks, Collections para Especialidades/Testimonios/Leads/Especialistas/AplicacionesEspecialista) — v1.0
+- ✓ Formulario de prospección (landing → form → lead capturado, el core value) — v1.0
+- ✓ Colección de especialistas + página `/especialistas` agrupada por especialidad — v1.0
+- ✓ Flujo "Aplica como experto" — v1.0
+- ✓ DB en Neon (Postgres) conectada y migrada — v1.0
 
 ### Active
 
-- [ ] Landing page con dirección visual **A · Cobalto** (Sora + Manrope, azul cobalto, layout de precisión suiza) — copy y estructura ya definidos en Claude Design
-- [ ] Secciones: Nav, Hero, Stats (500+ especialistas, 48h match, 95% tasa contratación, 60% ahorro), Especialidades (8 roles + tags), Proceso (4 pasos), Testimonios, Comparación (tabla vs. freelancer/agencia/interno), CTA final, Footer
-- [ ] Formulario de prospección (tipo lead-gen) — campos estándar por ahora (empresa, especialidad buscada, necesidad, presupuesto, contacto); se ajusta cuando lleguen las preguntas de ClickUp
-- [ ] Colección de especialistas en Payload (perfil: nombre, foto, especialidad, skills, disponibilidad) para soportar el pivot de outsourcing individual estilo MarketerHire
-- [ ] Página/flujo "Aplica como experto" (candidatos que quieren sumarse a la base de talento)
-- [ ] Payload CMS admin para que Ari edite copy/contenido sin tocar código
-- [ ] DB en Neon (Postgres), hosting en Hostinger
-- [ ] Responsive (mobile-first, el diseño de referencia es desktop 1440px)
+- [ ] Deploy real en Hostinger (shared hosting, hPanel) — código listo desde Fase 1, checkpoint humano pendiente (requiere login real de Juan a hPanel)
+- [ ] Selector de prefijo telefónico en el campo de teléfono del formulario de prospección (`/contratar`) — pedido explícito de Juan, v1.1
+- [ ] Notificación por email cuando entra un lead nuevo — pedido explícito de Juan, v1.1 (ya estaba anticipado como FORMV2-02 en REQUIREMENTS v1.0)
+- [ ] Integración con CRM externo — pedido explícito de Juan, **bloqueado**: falta que Juan indique a qué CRM conectar y con qué credenciales/API
+- [ ] Micro-animaciones, animaciones de scroll y de botones en la landing — pedido explícito de Juan, v1.1
 
 ### Out of Scope
 
@@ -58,10 +60,13 @@ Que una empresa pueda completar el formulario de prospección y quedar en proces
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Dirección visual A · Cobalto | Elegida por Juan sobre B (Arena) y C (Tinta) | — Pending |
-| Colección de especialistas en Payload | Soporta el pivot a outsourcing individual (estilo MarketerHire) que Ari quiere | — Pending |
-| Form de prospección con campos estándar en v1 | Preguntas reales de ClickUp aún no llegaron; evita bloquear el arranque | — Pending |
-| Payload CMS + Neon + Hostinger | Stack decidido de antemano por el usuario | — Pending |
+| Dirección visual A · Cobalto | Elegida por Juan sobre B (Arena) y C (Tinta) | ✓ Good |
+| Colección de especialistas en Payload | Soporta el pivot a outsourcing individual (estilo MarketerHire) que Ari quiere | ✓ Good |
+| Form de prospección con campos estándar en v1 | Preguntas reales de ClickUp aún no llegaron; evita bloquear el arranque | ✓ Good |
+| Payload CMS + Neon + Hostinger | Stack decidido de antemano por el usuario | ✓ Good — Payload+Neon corriendo; Hostinger deploy pendiente |
+| Pages genérico + blocks en vez de 7 Globals fijos (Fase 2) | Feedback de Juan: quería agregar/quitar secciones sin tocar código | ✓ Good |
+| `access.create: () => false` en Collections con formularios públicos (Leads, AplicacionesEspecialista) | El Local API de los Server Actions bypassea `access` por defecto — `() => true` solo abría el REST/GraphQL público innecesariamente, permitiendo bypass del honeypot/guardia de tiempo | ✓ Good — lección para futuras Collections con forms públicos |
+| Verificación humana obligatoria antes de cerrar milestone | Un bug real de Next.js ('use server' exportando objetos) no fue detectado por tsc/build, solo por prueba en navegador de Juan | ✓ Good — confirma el valor de no saltarse el paso human_needed |
 
 ## Evolution
 
@@ -81,4 +86,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-27 after initialization*
+*Last updated: 2026-07-30 after v1.0 milestone*
