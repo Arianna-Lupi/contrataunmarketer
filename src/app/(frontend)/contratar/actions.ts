@@ -7,6 +7,7 @@ import {
   validateRequiredText,
   validateEmailFormat,
   validateEspecialidadId,
+  validatePhoneFormat,
   isHoneypotFilled,
   isSubmittedTooFast,
 } from '@/lib/fieldValidators'
@@ -68,6 +69,9 @@ export async function submitLeadAction(
     'La descripción de la necesidad',
   )
   if (descripcionNecesidadError) errors.descripcionNecesidad = descripcionNecesidadError
+  const contactPhoneError =
+    contactPhoneRaw.length > 0 ? validatePhoneFormat(contactPhoneRaw) : null
+  if (contactPhoneError) errors.contactPhone = contactPhoneError
 
   if (Object.keys(errors).length > 0) {
     return { status: 'error', errors }

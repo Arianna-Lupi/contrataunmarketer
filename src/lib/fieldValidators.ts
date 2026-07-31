@@ -55,6 +55,18 @@ export function isSubmittedTooFast(renderedAtMs: number, minMs = 2000): boolean 
 }
 
 /**
+ * Validación server-side básica del teléfono (Fase 5, TEL-03). El campo es
+ * opcional — este validador solo corre cuando ya hay un valor no vacío
+ * (ver call site en `actions.ts`). No usa `libphonenumber-js` en servidor
+ * (validación estricta deferida a TELV2-01) — solo confirma forma E.164.
+ */
+export function validatePhoneFormat(value: string): string | null {
+  return /^\+[1-9]\d{6,14}$/.test(value)
+    ? null
+    : 'Ingresa un teléfono válido con código de país.'
+}
+
+/**
  * Validador server-side del campo portfolio/LinkedIn del formulario
  * "Aplica como experto" (/aplica-como-experto, Fase 4, EXPT-01).
  */

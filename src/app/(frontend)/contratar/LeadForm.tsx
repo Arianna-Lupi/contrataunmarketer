@@ -3,6 +3,7 @@
 import { useActionState, useRef } from 'react'
 
 import { HoneypotField } from '@/components/HoneypotField'
+import { PhonePrefixSelect } from '@/components/PhonePrefixSelect'
 import { PRESUPUESTO_OPTIONS } from '@/lib/leadOptions'
 
 import { submitLeadAction } from './actions'
@@ -77,7 +78,8 @@ export function LeadForm({ especialidades }: { especialidades: Especialidad[] })
           <label className="form-label" htmlFor="contactPhone">
             Teléfono de contacto (opcional)
           </label>
-          <input className="form-input" id="contactPhone" type="tel" name="contactPhone" />
+          <PhonePrefixSelect />
+          {state.errors?.contactPhone && <p className="form-error">{state.errors.contactPhone}</p>}
         </div>
       </div>
 
