@@ -110,11 +110,13 @@ Ninguna fase queda con verificación diferida por falta de código o migración 
 
 ## Deferred Items
 
-Items acknowledged and carried forward from previous milestone close:
+Items acknowledged and deferred at milestone close on 2026-07-30:
 
-| Category | Item | Status | Deferred At |
-|----------|------|--------|-------------|
-| *(none)* | | | |
+| Category | Item | Status |
+|----------|------|--------|
+| verification_gap | Phase 01 — 01-VERIFICATION.md | human_needed (deploy real a Hostinger, checkpoint humano) |
+| verification_gap | Phase 03 — 03-VERIFICATION.md | human_needed (re-confirmación de /contratar tras fix de bug 'use server') |
+| verification_gap | Phase 04 — 04-VERIFICATION.md | human_needed (carga real de especialista desde /admin) |
 
 ## Session Continuity
 
