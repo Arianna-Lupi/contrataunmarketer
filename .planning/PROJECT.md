@@ -2,13 +2,12 @@
 
 ## Current Milestone: v1.1 Mejoras Post-Lanzamiento
 
-**Goal:** Sumar las mejoras pedidas por Juan tras el lanzamiento de v1.0 y cerrar el deploy real pendiente.
+**Goal:** Sumar las mejoras pedidas por Juan tras el lanzamiento de v1.0. El deploy real a Hostinger queda fuera de este milestone — el plan actual (shared/Premium) no soporta Node.js Apps, requiere upgrade a Business/Cloud primero.
 
 **Target features:**
 - Selector de prefijo telefónico en el campo de teléfono de `/contratar`
-- Notificación por email al equipo cuando entra un lead nuevo
+- Notificación por email al equipo cuando entra un lead nuevo (vía Resend)
 - Micro-animaciones (scroll y botones) en la landing
-- Deploy real a Hostinger (cerrar checkpoint humano pendiente desde v1.0)
 
 ## What This Is
 
@@ -38,9 +37,9 @@ Que una empresa pueda completar el formulario de prospección y quedar en proces
 
 ### Active
 
-- [ ] Deploy real en Hostinger (shared hosting, hPanel) — código listo desde Fase 1, checkpoint humano pendiente (requiere login real de Juan a hPanel)
+- [ ] Deploy real en Hostinger (shared hosting, hPanel) — código listo desde Fase 1, **bloqueado**: el plan actual de Juan (shared/Premium) no soporta Node.js Apps, necesita upgrade a Business/Cloud; sacado del scope de v1.1, se retoma cuando el plan esté resuelto
 - [ ] Selector de prefijo telefónico en el campo de teléfono del formulario de prospección (`/contratar`) — pedido explícito de Juan, v1.1
-- [ ] Notificación por email cuando entra un lead nuevo — pedido explícito de Juan, v1.1 (ya estaba anticipado como FORMV2-02 en REQUIREMENTS v1.0)
+- [ ] Notificación por email cuando entra un lead nuevo, vía Resend — pedido explícito de Juan, v1.1 (ya estaba anticipado como FORMV2-02 en REQUIREMENTS v1.0)
 - [ ] Integración con CRM externo — pedido explícito de Juan, **bloqueado**: falta que Juan indique a qué CRM conectar y con qué credenciales/API
 - [ ] Micro-animaciones, animaciones de scroll y de botones en la landing — pedido explícito de Juan, v1.1
 
@@ -77,6 +76,8 @@ Que una empresa pueda completar el formulario de prospección y quedar en proces
 | Pages genérico + blocks en vez de 7 Globals fijos (Fase 2) | Feedback de Juan: quería agregar/quitar secciones sin tocar código | ✓ Good |
 | `access.create: () => false` en Collections con formularios públicos (Leads, AplicacionesEspecialista) | El Local API de los Server Actions bypassea `access` por defecto — `() => true` solo abría el REST/GraphQL público innecesariamente, permitiendo bypass del honeypot/guardia de tiempo | ✓ Good — lección para futuras Collections con forms públicos |
 | Verificación humana obligatoria antes de cerrar milestone | Un bug real de Next.js ('use server' exportando objetos) no fue detectado por tsc/build, solo por prueba en navegador de Juan | ✓ Good — confirma el valor de no saltarse el paso human_needed |
+| Resend como vendor de email transaccional (v1.1) | Elegido por Juan sobre SMTP del propio dominio de Hostinger — adapter oficial de Payload, evita incertidumbre de puertos SMTP en shared hosting | — Pending |
+| Deploy real a Hostinger sacado del scope de v1.1 | El plan actual de Juan (shared/Premium) no soporta Node.js Apps — se retoma como fase aislada cuando el plan esté resuelto | — Pending |
 
 ## Evolution
 
