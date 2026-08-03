@@ -12,6 +12,8 @@ import {
   isSubmittedTooFast,
 } from '@/lib/fieldValidators'
 import { PRESUPUESTO_VALUES } from '@/lib/leadOptions'
+import { getResendClient, getFromAddress, getNotificationRecipients } from '@/lib/resend'
+import { LeadNotificationEmail } from '@/emails/LeadNotificationEmail'
 import type { LeadFormState } from './form-state'
 
 export async function submitLeadAction(
@@ -103,7 +105,49 @@ export async function submitLeadAction(
 
   try {
     const payload = await getPayload({ config })
-    await payload.create({ collection: 'leads', data })
+    const lead = await payload.create({ collection: 'leads', data })
+
+    // NOTIF-01/02: try/catch anidado, completamente separado del catch de
+    // creación de abajo — un fallo acá nunca debe tocar el
+    // `return { status: 'success' }` final ni reutilizar el catch de
+    // creación del lead (eso le mostraría al usuario un error genérico de
+    // "no pudimos crear tu lead" cuando en realidad sí se creó).
+    // getResendClient() se instancia recién acá adentro, nunca a nivel de
+    // módulo, para que una RESEND_API_KEY faltante nunca pueda romper la
+    // carga de este Server Action. Un throw dentro de este bloque queda
+    // contenido por su propio catch, nunca llega al catch externo.
+    try {
+      const resend = getResendClient()
+      const especialidadName =
+        typeof lead.especialidad === 'object' && lead.especialidad !== null
+          ? lead.especialidad.name
+          : ''
+      const adminUrl = `${process.env.SITE_URL ?? 'http://localhost:3000'}/admin/collections/leads/${lead.id}`
+      const { data: emailData, error: emailError } = await resend.emails.send({
+        from: getFromAddress(),
+        to: getNotificationRecipients(),
+        subject: `Nuevo lead: ${lead.companyName}`,
+        react: (
+          <LeadNotificationEmail
+            companyName={lead.companyName}
+            contactName={lead.contactName}
+            contactEmail={lead.contactEmail}
+            contactPhone={lead.contactPhone ?? undefined}
+            especialidadName={especialidadName}
+            descripcionNecesidad={lead.descripcionNecesidad}
+            presupuestoEstimado={lead.presupuestoEstimado ?? undefined}
+            adminUrl={adminUrl}
+          />
+        ),
+      })
+      if (emailError) {
+        console.error('Error al enviar la notificación de lead por email.', emailError)
+      } else {
+        console.log('Notificación de lead enviada por email.', emailData?.id)
+      }
+    } catch (emailError) {
+      console.error('Error al enviar la notificación de lead por email.', emailError)
+    }
   } catch (error) {
     // WR-02: se loguea el error real (nunca el objeto `data`, que contiene
     // PII) para poder diagnosticar fallos en producción — antes se perdía
