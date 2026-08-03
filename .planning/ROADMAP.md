@@ -61,8 +61,16 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
+**Wave 1**
+
 - [ ] 06-01-PLAN.md — Checkpoints de setup: legitimidad de resend/@react-email/render + recolección de RESEND_API_KEY, destinatarios y SITE_URL
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 06-02-PLAN.md — Envío de notificación end-to-end (NOTIF-01/02/04): template JSX, wiring en submitLeadAction, backstop con envío real y fallo forzado
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
 - [ ] 06-03-PLAN.md — Verificación SPF/DKIM del dominio (NOTIF-03): alta en Resend, entrega de registros DNS a Juan, intento de verificación real
 
 **Checkpoint humano**: Juan necesita crear la cuenta de Resend y dar acceso al DNS de `contrataunmarketer.com` antes de poder cerrar el criterio 3 (verificación SPF/DKIM).
