@@ -78,6 +78,12 @@ None yet.
 - Integración con CRM externo sigue bloqueada y fuera de scope de v1.1 — falta que Juan indique a qué CRM conectar y con qué credenciales/API.
 - Preguntas reales del formulario de prospección (ClickUp) siguen pendientes de recibir — no afecta a v1.1, se integrarán en una iteración posterior.
 
+## Deferred Verification
+
+| Phase | State | Resume |
+|-------|-------|--------|
+| 5 | verification_deferred_human | /gsd-verify-work 5 |
+
 ## Deferred Items
 
 Items acknowledged and carried forward from previous milestone close (v1.0, 2026-07-30):
