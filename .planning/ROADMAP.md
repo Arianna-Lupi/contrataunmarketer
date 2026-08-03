@@ -86,7 +86,17 @@ Plans:
   2. Los botones dan micro-feedback visual al pasar el mouse o hacer click (hover/press).
   3. Con "reduce motion" activado en el sistema, las animaciones se desactivan, y Lighthouse no muestra layout shift (CLS) medible causado por ellas.
 
-**Plans**: TBD
+**Plans**: 0/2 plans executed
+
+Plans:
+**Wave 1**
+
+- [ ] 07-01-PLAN.md — Scroll-reveal (7 secciones) + micro-feedback de botones + media query prefers-reduced-motion
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 07-02-PLAN.md — Backstop ANIM-03: Lighthouse CLI real (CLS ≤ 0.1) + checkpoint humano de reduce-motion/no-JS en DevTools
+
 **UI hint**: yes
 
 ## Progress
@@ -99,7 +109,7 @@ Plans:
 | 4. Especialistas y Aplica como Experto | v1.0 | 2/2 | Complete | 2026-07-30 |
 | 5. Selector de Prefijo Telefónico | v1.1 | 1/1 | In Progress|  |
 | 6. Notificación de Leads por Email | v1.1 | 2/3 | In Progress|  |
-| 7. Micro-animaciones de Landing | v1.1 | 0/TBD | Not started | - |
+| 7. Micro-animaciones de Landing | v1.1 | 0/2 | In Progress | - |
 
 ---
 *Roadmap created: 2026-07-27*
