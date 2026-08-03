@@ -2,18 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Mejoras Post-Lanzamiento
-current_phase: 5
-current_phase_name: Selector de Prefijo Telefónico
-status: executed
-stopped_at: Phase 5 plan 05-01 executed, pending verification
-last_updated: "2026-08-02T00:00:00.000Z"
-last_activity: 2026-08-02
-last_activity_desc: Fase 5 (05-01) ejecutada — selector de teléfono, TEL-01/02/03 implementados y verificados con submit real
+current_phase: 7
+current_phase_name: Micro-animaciones de Landing
+status: executing
+stopped_at: Fase 6 (06-01, 06-02 tracer) ejecutada — backstop NOTIF-01/02 y Plan 06-03 (DNS) deferidos a pedido de Juan para priorizar Fase 7 (visual)
+last_updated: "2026-08-03T00:00:00.000Z"
+last_activity: 2026-08-03
+last_activity_desc: Fase 6 código implementado (NOTIF-01/02/04), verificación runtime + NOTIF-03 deferidos; arrancando Fase 7
 progress:
   total_phases: 3
   completed_phases: 0
-  total_plans: 1
-  completed_plans: 1
+  total_plans: 4
+  completed_plans: 2
   percent: 0
 ---
 
@@ -28,12 +28,12 @@ See: .planning/PROJECT.md (updated 2026-07-30)
 
 ## Current Position
 
-Phase: 5 of 7 (Selector de Prefijo Telefónico)
-Plan: 1 of 1 (05-01, ejecutado)
-Status: Executed — pending verification
-Last activity: 2026-08-02 — Fase 5 (05-01) ejecutada — TEL-01/02/03 implementados y verificados con submit real
+Phase: 7 of 7 (Micro-animaciones de Landing)
+Plan: — (arrancando discuss)
+Status: Fase 6 código implementado, verificación runtime deferida — priorizando Fase 7 a pedido de Juan
+Last activity: 2026-08-03 — Fase 6 (06-01, 06-02) ejecutada, backstop + NOTIF-03/06-03 deferidos
 
-Progress: [██░░░░░░░░] ~14%
+Progress: [████░░░░░░] ~29%
 
 ## Performance Metrics
 
@@ -83,6 +83,7 @@ None yet.
 | Phase | State | Resume |
 |-------|-------|--------|
 | 5 | verification_deferred_human | /gsd-verify-work 5 |
+| 6 | verification_deferred_human | Completar `RESEND_API_KEY`/`RESEND_NOTIFICATION_TO` en `.env.local`, correr `verify-notif-01-02.ts` (script ya escrito en la raíz, sin commitear), luego ejecutar Plan 06-03 (`/gsd-execute-phase 6`) para NOTIF-03 (DNS/SPF/DKIM) — deferido a pedido explícito de Juan para priorizar Fase 7 |
 
 ## Deferred Items
 
