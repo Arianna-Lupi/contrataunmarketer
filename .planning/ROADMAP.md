@@ -28,40 +28,50 @@
 ## Phase Details
 
 ### Phase 5: Selector de Prefijo Telefónico
+
 **Goal**: Usuario puede ingresar su número de teléfono con un selector de prefijo de país confiable en el formulario de prospección, y ese número llega completo y bien formado hasta el lead guardado en Payload.
 **Depends on**: Phase 3 (Formulario de Prospección, v1.0 — el campo `contactPhone` y el Server Action `submitLeadAction` ya existen)
 **Requirements**: TEL-01, TEL-02, TEL-03
 **Success Criteria** (what must be TRUE):
+
   1. Usuario ve un selector de país (bandera + código) junto al campo de teléfono en `/contratar`, con un país por defecto sensato para LATAM.
   2. Al cambiar de país mientras llena el formulario, el número que ya escribió no se borra ni se resetea.
   3. Al enviar el formulario, el teléfono llega completo en formato E.164 al Server Action y queda guardado así en `Leads.contactPhone` — verificado con un submit real, no solo visualmente.
-**Plans**: 1 plan
+
+**Plans**: 1/1 plans executed
 
 Plans:
-- [ ] 05-01-PLAN.md — Selector de país (react-phone-number-input) end-to-end hasta Leads.contactPhone en E.164, con checkpoint de legitimidad de paquete y verificación runtime real de TEL-03
+
+- [x] 05-01-PLAN.md — Selector de país (react-phone-number-input) end-to-end hasta Leads.contactPhone en E.164, con checkpoint de legitimidad de paquete y verificación runtime real de TEL-03
 
 **UI hint**: yes
 
 ### Phase 6: Notificación de Leads por Email
+
 **Goal**: El equipo se entera de forma inmediata y confiable cuando entra un lead nuevo, sin que ese aviso ponga en riesgo la creación del lead ni exponga al equipo a spam o inyección de contenido.
 **Depends on**: Phase 5 (el email de notificación incluye el teléfono ya normalizado en E.164)
 **Requirements**: NOTIF-01, NOTIF-02, NOTIF-03, NOTIF-04
 **Success Criteria** (what must be TRUE):
+
   1. Cuando se crea un lead nuevo, el equipo recibe un email automático con los datos clave del lead y un link directo al admin de Payload.
   2. Si el envío de email falla por cualquier motivo, el lead se guarda igual y el usuario ve la confirmación de éxito — el email nunca bloquea ni rompe el flujo de captura.
   3. El dominio de envío está verificado con SPF/DKIM en Resend, así el email de notificación no cae en spam.
   4. El contenido del lead (ej. descripción de la necesidad) aparece escapado correctamente en el email — sin permitir inyección de HTML.
+
 **Plans**: TBD
 **Checkpoint humano**: Juan necesita crear la cuenta de Resend y dar acceso al DNS de `contrataunmarketer.com` antes de poder cerrar el criterio 3 (verificación SPF/DKIM).
 
 ### Phase 7: Micro-animaciones de Landing
+
 **Goal**: La landing se siente pulida y viva al navegarla, sin sacrificar accesibilidad ni performance.
 **Depends on**: Phase 2 (Landing Page A · Cobalto, v1.0 — las 9 secciones ya existen y son las que se animan)
 **Requirements**: ANIM-01, ANIM-02, ANIM-03
 **Success Criteria** (what must be TRUE):
+
   1. Las secciones de la landing aparecen con una animación sutil de scroll-reveal al entrar en el viewport.
   2. Los botones dan micro-feedback visual al pasar el mouse o hacer click (hover/press).
   3. Con "reduce motion" activado en el sistema, las animaciones se desactivan, y Lighthouse no muestra layout shift (CLS) medible causado por ellas.
+
 **Plans**: TBD
 **UI hint**: yes
 
@@ -73,7 +83,7 @@ Plans:
 | 2. Landing Page A · Cobalto | v1.0 | 4/4 | Complete | 2026-07-28 |
 | 3. Formulario de Prospección | v1.0 | 1/1 | Complete | 2026-07-30 |
 | 4. Especialistas y Aplica como Experto | v1.0 | 2/2 | Complete | 2026-07-30 |
-| 5. Selector de Prefijo Telefónico | v1.1 | 0/1 | Planned | - |
+| 5. Selector de Prefijo Telefónico | v1.1 | 1/1 | In Progress|  |
 | 6. Notificación de Leads por Email | v1.1 | 0/TBD | Not started | - |
 | 7. Micro-animaciones de Landing | v1.1 | 0/TBD | Not started | - |
 
