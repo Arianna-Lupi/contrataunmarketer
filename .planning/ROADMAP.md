@@ -58,12 +58,12 @@ Plans:
   3. El dominio de envío está verificado con SPF/DKIM en Resend, así el email de notificación no cae en spam.
   4. El contenido del lead (ej. descripción de la necesidad) aparece escapado correctamente en el email — sin permitir inyección de HTML.
 
-**Plans**: 3 plans
+**Plans**: 1/3 plans executed
 
 Plans:
 **Wave 1**
 
-- [ ] 06-01-PLAN.md — Checkpoints de setup: legitimidad de resend/@react-email/render + recolección de RESEND_API_KEY, destinatarios y SITE_URL
+- [x] 06-01-PLAN.md — Checkpoints de setup: legitimidad de resend/@react-email/render + recolección de RESEND_API_KEY, destinatarios y SITE_URL
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -98,7 +98,7 @@ Plans:
 | 3. Formulario de Prospección | v1.0 | 1/1 | Complete | 2026-07-30 |
 | 4. Especialistas y Aplica como Experto | v1.0 | 2/2 | Complete | 2026-07-30 |
 | 5. Selector de Prefijo Telefónico | v1.1 | 1/1 | In Progress|  |
-| 6. Notificación de Leads por Email | v1.1 | 0/3 | Planned | - |
+| 6. Notificación de Leads por Email | v1.1 | 1/3 | In Progress|  |
 | 7. Micro-animaciones de Landing | v1.1 | 0/TBD | Not started | - |
 
 ---
