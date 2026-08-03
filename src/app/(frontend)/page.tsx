@@ -2,6 +2,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { notFound } from 'next/navigation'
 
+import { ScrollReveal } from '@/components/landing/ScrollReveal'
 import { Nav } from '@/components/landing/Nav'
 import { Hero } from '@/components/landing/Hero'
 import { StatsBand } from '@/components/landing/StatsBand'
@@ -36,22 +37,48 @@ export default async function HomePage() {
           case 'hero':
             return <Hero key={key} block={block} />
           case 'statsBand':
-            return <StatsBand key={key} block={block} />
+            return (
+              <ScrollReveal key={key}>
+                <StatsBand block={block} />
+              </ScrollReveal>
+            )
           case 'especialidadesSection':
-            return <Especialidades key={key} block={block} />
+            return (
+              <ScrollReveal key={key}>
+                <Especialidades block={block} />
+              </ScrollReveal>
+            )
           case 'procesoSection':
-            return <Proceso key={key} block={block} />
+            return (
+              <ScrollReveal key={key}>
+                <Proceso block={block} />
+              </ScrollReveal>
+            )
           case 'testimoniosSection':
-            return <Testimonios key={key} block={block} />
+            return (
+              <ScrollReveal key={key}>
+                <Testimonios block={block} />
+              </ScrollReveal>
+            )
           case 'comparacionSection':
-            return <Comparacion key={key} block={block} />
+            return (
+              <ScrollReveal key={key}>
+                <Comparacion block={block} />
+              </ScrollReveal>
+            )
           case 'ctaFinal':
-            return <CtaFinal key={key} block={block} />
+            return (
+              <ScrollReveal key={key}>
+                <CtaFinal block={block} />
+              </ScrollReveal>
+            )
           default:
             return null
         }
       })}
-      <Footer />
+      <ScrollReveal>
+        <Footer />
+      </ScrollReveal>
     </main>
   )
 }

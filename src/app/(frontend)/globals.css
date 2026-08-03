@@ -80,6 +80,8 @@ h1, h2, h3, h4 { font-family: var(--font-sora), sans-serif; letter-spacing: -0.0
   text-decoration: none; cursor: pointer; border: none;
   transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
 }
+.btn:hover { transform: scale(1.02); }
+.btn:active { transform: scale(0.98); }
 .btn-solid { background: var(--cobalt); color: #fff; }
 .btn-solid:hover { background: var(--cobalt-dark); }
 .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
@@ -411,6 +413,18 @@ footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
 .badge-ocupado { color: var(--muted); background: var(--line-soft); }
 .especialista-card .tags-wrap { margin-top: 0; }
 .especialistas-empty { font-size: 15px; color: var(--muted); }
+
+/* ── MOTION: SCROLL-REVEAL (Fase 7) ── */
+.reveal-js { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease-out, transform 0.55s ease-out; }
+.reveal-js.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ── MOTION: REDUCED MOTION OVERRIDE (Fase 7) ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-js { opacity: 1; transform: none; transition: none; }
+  .btn:hover, .btn:active { transform: none; }
+  /* + 3 selectores pre-existentes de v1.0, decisión Fase 7 (A11Y.md) */
+  .testi:hover, .especialista-card:hover, .role-row:hover .role-arrow { transform: none; }
+}
 
 /* ══════════════ RESPONSIVE ══════════════ */
 
